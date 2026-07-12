@@ -1,0 +1,46 @@
+\subsubsection{Will the Main Task Benefit the Multiple-Choice Task?}
+
+In our framework, we argue that the multiple-choice task
+contains the comparative signals, and therefore can benefit the main task.
+It is interesting to check if such benefit is bidirectional.
+To investigate this, we consider $n_c=10$ and conduct an experiment on two datasets,
+\textit{Scientific} and \textit{MovieLens}, comparing
+a variant trained solely on the multiple-choice objective against
+the full model trained on both tasks.
+
+As reported in Table~\ref{tab:bidirectional_check}, the experimental results
+show that the main sequential task objective
+cannot benefit the multiple-choice task.
+Across most metrics, the model trained on both tasks
+achieves only comparable or slightly lower performance than
+the one trained on the multiple-choice task alone.
+This confirms that the advantage is not bidirectional.
+The results are reasonable since the multiple-choice task
+already obtains the comparative signals, which aligns with
+the philosophy of BPR.
+In contrast, the sequential task focuses on memorizing
+the next item from the entire item pool without comparison.
+Introducing a training signal that lacks the comparative nature
+of recommendation
+naturally provides no additional performance gain for the multiple-choice task.
+
+
+\begin{table}[!h]
+\centering
+\caption[Performance comparison evaluated on the multiple-choice task with $n_c=10$.]{Performance comparison evaluated on the multiple-choice task with $n_c=10$, where
+``MC only'' denotes the model is trained solely on the multiple-choice objective, and
+``Both'' means the model is trained on the both tasks.}
+\label{tab:bidirectional_check}
+\begin{small}
+\begin{tabular}{lcccc}
+\toprule
+\multirow{2}{*}{Method} & \multicolumn{2}{c}{Scientific} & \multicolumn{2}{c}{MovieLens} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+& Hit@5 & NDCG@5 & Hit@5 & NDCG@5 \\
+\midrule
+MC only & 0.8840 & 0.7043 & 0.9675 & 0.8726 \\
+Both    & 0.8842 & 0.7040 & 0.9627 & 0.8647 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{table}

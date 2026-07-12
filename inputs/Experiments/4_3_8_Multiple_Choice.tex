@@ -1,0 +1,80 @@
+
+\subsubsection{Investigation on the Multiple-Choice Task}
+
+Since we treat the multiple-choice task as an auxiliary objective and do not include it in the validation phase (Section~\ref{sec:exp:data-and-model:model-imple}),
+it is interesting to investigate whether the model
+develops the ability to perform the multiple-choice task,
+and how it balances information between the interaction history
+and the candidate items.
+In this section, we further analyze these questions
+through the model's selection capability
+and its cross-attention behavior in the auxiliary task.
+To this end, we construct candidate sets of size $n_c = 2$
+and $n_c = 10$ for each test instance.
+
+For the selection capability, we
+measure whether the top-1 predicted item lies within the candidate set.
+As shown in Table~\ref{tab:hit_selection}, we observe that
+the prediction accuracy across all datasets for both $n_c = 2$
+and $n_c=10$ are equal or close to $1.0$.
+This indicates that the model has effectively learned
+to conduct the multiple-choice selection when needed.
+
+
+\begin{table}[!t]
+\centering
+\caption{Accuracy of whether
+the top-1 predicted item lies within the candidate set.}
+\label{tab:hit_selection}
+\begin{small}
+\begin{tabular}{lcccc}
+\toprule
+Datasets & Scientific & Instruments & Yelp & MovieLens  \\
+\midrule
+TIGER+$n_c=2$ &
+1.00000 & 1.00000 & 0.99997 & 0.99983 \\
+TIGER+$n_c=10$ &
+1.00000 & 1.00000 & 0.99984 & 1.00000 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{table}
+
+For the cross-attention
+analysis, we analyze how the decoder starting token
+attends to different parts
+of the encoder sequence.
+We split each encoder sequence into two segments,
+the history part (from $p_2$ to $p_3$) and the candidate part
+(after $p_3$). We then compute the average
+attention across all heads
+and tokens in each segment.
+Afterwards, we calculate the
+attention proportion of the candidate part
+via:
+\begin{equation}
+\mathrm{cand\_attention\_prop} = \frac{\mathrm{cand\_attention}}{\mathrm{cand\_attention} + \mathrm{history\_attention}} \, .
+\label{eq:atten_prob}
+\end{equation}
+As shown in Figure~\ref{fig:attention_proportion},
+we find that in both $n_c=2$ and $n_c=10$, models generally
+extract more knowledge from the history in
+the early layers, and then become
+focused on the candidate knowledge in the
+later layers.
+For \textit{Yelp} with $n_c=10$,
+however, the candidate attention
+proportion significantly declines in later layers.
+This potentially stems from candidate information already being integrated into historical representations through encoder self-attention.
+
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.48\linewidth]{images/attention_after_p3_nc=2.pdf}
+    \includegraphics[width=0.48\linewidth]{images/attention_after_p3_nc=10.pdf}
+    \caption[The candidate attention proportion.]{The candidate attention proportion (Equation~\ref{eq:atten_prob}) for $n_c=2$
+    and $n_c=10$. The attention score is averaged
+    across all heads and tokens in each segment.}
+    \label{fig:attention_proportion}
+\end{figure}
+

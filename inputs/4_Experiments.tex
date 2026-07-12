@@ -1,0 +1,749 @@
+\section{Experiments}
+
+\label{sec:exp}
+
+In this chapter, we present our experimental
+setup and results on four real-world datasets.
+In addition, we conduct a series of in-depth
+investigations to explore the underlying mechanisms of our proposed method.
+
+\subsection{Experimental Settings}
+
+\label{sec:exp:data-and-model}
+
+\subsubsection{Datasets}
+We consider four real-world datasets across various kinds of sequential recommendation scenarios.
+\begin{itemize}
+
+\item
+\bi{Amazon Industrial and Scientific} and \bi{Musical Instruments} are from the Amazon'23 review dataset~\cite{hou2024bridging},
+%\footnote{\url{https://amazon-reviews-2023.github.io/}}
+including interactions ranging from 1996 to 2023.
+This dataset is notable for its high sparsity. For simplicity, we refer to these two datasets as \bi{Scientific} and \bi{Instruments}, respectively.
+
+\item
+\bi{Yelp} \footnote{\url{https://www.yelp.com/dataset}}
+is a widely used dataset for business recommendation. We adopt the item metadata
+and interaction sequences as preprocessed
+by LETTER~\cite{10.1145/3627673.3679569}
+for our experiments.
+
+\item
+\bi{MovieLens1M}~\cite{10.1145/2827872}
+is the 1-million-interaction dataset derived from user interactions with the \textit{MovieLens} online recommender system. The user-item interactions are denser compared to Amazon and Yelp datasets.
+
+\end{itemize}
+
+For preprocessing, following previous works~\cite{zheng2024adaptinglargelanguagemodels,10.1145/3627673.3679569},
+standard 5-core filtering and leave-one-out strategy
+%\footnote{The second-to-last interaction is used for validation and
+%the last interaction is for testing.}
+are applied.
+%We document the statistics for each dataset into Table~\ref{tab:dataset-stats}.
+Table~\ref{tab:dataset-stats} summarizes the statistics of each dataset.
+
+\begin{table}[!t]
+    \centering
+    \caption{Dataset statistics for the four real-world benchmarks.}
+    \label{tab:dataset-stats}
+        \begin{small}
+    \begin{tabular}{lccccc}
+        \toprule
+        Dataset & \# Users & \# Items & \multicolumn{2}{c}{\shortstack{History Length \\ per user}} & Sparsity \\
+        \cmidrule(r){4-5}
+        & & & Mean & Median & \\
+        \midrule
+        Scientific              & 50,985 & 25,848 & 8.10 & 6 & 99.97 \% \\
+        Instruments & 57,439 & 24,587 & 8.91 & 7 & 99.96 \% \\
+        Yelp      & 30,431 & 20,033 & 10.40 & 7 & 99.95 \% \\
+        MovieLens 1M      & 6,040 & 3,416 & 165.50 & 96 & 95.16 \% \\
+        \bottomrule
+    \end{tabular}
+        \end{small}
+\end{table}
+
+\subsubsection{Implementation Details}
+\label{sec:exp:data-and-model:model-imple}
+
+We build our model on top of the TIGER implementation
+from LETTER~\cite{10.1145/3627673.3679569} \footnote{\url{https://github.com/HonghuiBao2000/LETTER}}, as the original
+implementation of TIGER~\cite{rajput2023recommendersystemsgenerativeretrieval} is
+not publicly available, and
+remove the collaborative and diversity regularization
+introduced in LETTER.
+The detailed experimental setup is described below.
+
+\noindent\textbf{SID Constructions.}
+To derive SIDs, we apply pretrained Sentence-T5~\cite{ni2022sentence}\footnote{\url{https://huggingface.co/sentence-transformers/sentence-t5-xl}} to generate semantic embeddings for RQ-VAE.
+In particular, we follow LC-Rec~\cite{zheng2024adaptinglargelanguagemodels} and LETTER~\cite{10.1145/3627673.3679569} to encode the
+title and description (or genre in the \textit{MovieLens} dataset)
+of the item
+as its embedding and apply mean pooling to aggregate
+their representations.
+The layer number of RQ-VAE codes is set to $4$,
+with codebook size in each level being $256$ and
+the dimension of centroid vectors being $32$.
+The hyperparameter $\mu$ is set to 0.25 and
+the inner hidden dimensions of the MLP layers
+are set to $\{ 2048,1024,512,256,128,64 \}$\footnote{To clarify, these values do not include the input dimension (the semantic embeddings dimension, 768) and the output dimension (the centroid vectors dimension, 32).}.
+Following LC-Rec~\cite{zheng2024adaptinglargelanguagemodels} and LETTER~\cite{10.1145/3627673.3679569},
+we adopt the Uniform Semantic Mapping via Sinkhorn-Knopp algorithm~\cite{cuturi2013sinkhorn}
+in the last layer
+to mitigate the collision issues.
+If the collision still exists after the above mapping, we
+resolve by iteratively modifying a single SID token starting
+from the last position and moving backward as needed,
+falling back to random assignment if necessary.
+
+\noindent\textbf{Generative Retrieval.}
+For the generative retrieval, we follow LETTER~\cite{10.1145/3627673.3679569} by using T5
+architecture~\cite{raffel2023exploringlimitstransferlearning} with 4 encoder and decoder layers.
+The number of attention heads is set to 6, with the dimension of key, query, value projections being 64.
+The hidden dimension for the inner feed-forward network is
+set to 1024. The user id token is not included in our TIGER setup.
+The three special tokens $p_1$, $p_2$ and $p_3$ are introduced as three independent new tokens.
+The
+learning rate is set to $5 \times 10^{-4}$,
+and we set the
+maximum history length to $20$, following previous
+generative recommendation models~\cite{zheng2024adaptinglargelanguagemodels,10.1145/3627673.3679569}. The number of epochs is set to $200$, with early
+stopping patience of $20$ based only on the main task
+validation loss.
+During generation, we use the checkpoint achieving the best validation loss,
+and apply constrained beam search with a beam size of $20$.
+
+
+\subsubsection{Baseline Methods}
+\label{sec:exp:data-and-model:other-base}
+
+We compare our framework with two categories of conventional baseline methods as follows:
+
+\begin{itemize}
+    \item[(1)] Traditional Baselines:
+    \begin{itemize}
+        \item \ba{Caser}~\cite{tang2018personalized} applies
+    horizontal and vertical convolution layers
+    to capture union-level and point-level sequential
+    patterns.
+        \item \ba{Bert4Rec}~\cite{sun2019bert4recsequentialrecommendationbidirectional} performs sequential recommendation
+    on a bidirectional transformer architecture with mask cloze
+    task as its objective.
+        \item \ba{GRU4Rec}~\cite{hidasi2015session} uses RNN to capture
+    sequential patterns.
+        \item \ba{SASRec}~\cite{kang2018selfattentivesequentialrecommendation}
+    utilizes self-attention mechanism to model sequences and
+    predict the next item.
+        \item \ba{HGN}~\cite{ma2019hierarchical} applies a hierarchical gating network to capture both the user long-term and short-term
+    interests.
+    \end{itemize}
+    \item[(2)] Generative Baselines:
+    \begin{itemize}
+        \item \ba{TIGER}~\cite{rajput2023recommendersystemsgenerativeretrieval} uses text embedding from metadata information to construct SIDs via RQ-VAE, and generates the next item via an encoder-decoder architecture.
+        \item \ba{TIGER-SAS}~\cite{rajput2023recommendersystemsgenerativeretrieval} adopts the same structure as
+		\ba{TIGER}, but replaces the textual semantic embeddings with SASRec embeddings.
+        \item \ba{LETTER-TIGER}~\cite{10.1145/3627673.3679569} integrates collaborative and diversity regularization to learn the SID tokenizer.
+        \item \ba{ETEGRec}~\cite{10.1145/3726302.3729989} integrates the item tokenizer and generative retrieval into an end-to-end framework, based on the approach of recommendation-oriented alignment.
+    \end{itemize}
+\end{itemize}
+
+For traditional baselines, we adopt the open-source recommendation framework RecBole~\cite{zhao2021recbole,zhao2022recbole} to implement all methods.
+RecBole adopts cross-entropy loss for these
+baseline methods, leading to stronger and more competitive baselines.
+For generative baselines, TIGER and TIGER-SAS use the same SID construction method
+and implementation setup
+as described in Section~\ref{sec:exp:data-and-model:model-imple} for a fair comparison.\footnote{To clarify, they don't contain the three newly introduced tokens, $p_1$, $p_2$ and $p_3$.}
+%We provide the performance comparison and discussion using
+%the original TIGER SID collision handling in Appendix~\ref{sec:append:collision-handling}.
+To align with the setup in the original paper~\cite{10.1145/3627673.3679569} of LETTER-TIGER,
+we use LLaMA-2-7B to construct the semantic embeddings, while
+other details follow the official implementation.
+For ETEGRec, we obtain the SASRec semantic embeddings using RecBole with the embedding dimension increased to $256$ to match the official implementation.
+
+
+\if 0
+For traditional recommendation systems, \ba{Caser}~\cite{tang2018personalized}, \ba{Bert4Rec}
+\cite{sun2019bert4recsequentialrecommendationbidirectional},
+\ba{GRU4Rec}~\cite{hidasi2015session}, \ba{SASRec}~\cite{kang2018selfattentivesequentialrecommendation}
+and \ba{HGN}~\cite{ma2019hierarchical},
+we adopt the open-source recommendation framework
+Recbole~\cite{zhao2021recbole,zhao2022recbole}.
+Different
+from some original papers,
+Recbole uses
+the cross entropy loss by default, providing a generally
+stronger baseline for comparison.
+To
+ensure a deterministic sequence order when multiple
+interactions of the same user share an identical timestamp, we
+replace the original timestamps with virtual timestamps assigned
+sequentially (i.e., 1, 2, 3, \dots).
+For \ba{LETTER-TIGER}~\cite{10.1145/3627673.3679569},
+we follow their paper using LLaMA-7B to construct
+the semantic embeddings and
+extract SASRec embeddings from SASRec
+pytorch implementation\footnote{\url{https://github.com/pmixer/SASRec.pytorch}}.
+Other setups also follow their official implementations.%\textsuperscript{\ref{fn:collision}}
+For \ba{ETEGRec}~\cite{10.1145/3711896.3736979}, we obtain the SASRec semantic embeddings using Recbole, with the embedding dimension increased to $256$ to match the official implementation.
+Afterwards, we train the RQVAE and generative model
+utilizing their official codebase.
+For \ba{TIGER}~\cite{rajput2023recommendersystemsgenerativeretrieval} and \ba{TIGER-SAS}~\cite{rajput2023recommendersystemsgenerativeretrieval}, we follow the experimental setups described in Section~\ref{sec:exp:data-and-model:model-imple}.
+Specifically, we adopt the same SASRec embeddings used in ETEGRec for TIGER-SAS.
+\fi
+
+
+
+\subsection{Performance Analysis}
+
+In this subsection, we focus on the fundamental performance analysis,
+which includes the performance comparison against baselines,
+the impact of candidate number, model confidence, performance on different
+testing subsets and illustrative case studies.
+
+\subsubsection{Overall Performance Comparison against Baselines}
+
+\label{sec:exp:overall-performance}
+
+\begin{table*}[ht]
+    \centering
+    \caption{Overall Performance Comparison. We
+    denote our approach as ``TIGER+$n_c$'', where
+    $n_c$ is the number of candidates.
+    Bold and \bu{underlined font} are
+    used to denote the best and second-best results.
+    * denotes a significant improvement ($p<0.05$) compared
+    to TIGER via paired t-test on per-user metrics.
+    }
+    \label{tab:main-with-baseline}
+    \begin{small}
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{l cccc cccc cccc cccc}
+        \toprule
+        \multirow{2}{*}{\textbf{Methods}}
+        & \multicolumn{4}{c}{Scientific}
+        & \multicolumn{4}{c}{Instruments}
+        & \multicolumn{4}{c}{Yelp}
+        & \multicolumn{4}{c}{MovieLens} \\
+        \cmidrule(lr){2-5}
+        \cmidrule(lr){6-9}
+        \cmidrule(lr){10-13}
+        \cmidrule(lr){14-17}
+        & H@5 & N@5 & H@10 & N@10
+        & H@5 & N@5 & H@10 & N@10
+        & H@5 & N@5 & H@10 & N@10
+        & H@5 & N@5 & H@10 & N@10
+        \\
+        \midrule
+        Caser
+        & 0.0129 & 0.0082 & 0.0218 & 0.0110
+        & 0.0216 & 0.0134 & 0.0360 & 0.0180
+        & 0.0291 & 0.0208 & 0.0403 & 0.0244
+        & 0.1354 & 0.0873 & 0.2123 & 0.1120 \\
+        Bert4Rec
+        & 0.0144 & 0.0092 & 0.0239 & 0.0122
+        & 0.0257 & 0.0164 & 0.0407 & 0.0212
+        & 0.0167 & 0.0105 & 0.0278 & 0.0141
+        & 0.1535 & 0.0988 & 0.2449 & 0.1283 \\
+        GRU4Rec
+        & 0.0199 & 0.0127 & 0.0319 & 0.0166
+        & 0.0301 & 0.0193 & 0.0475 & 0.0250
+        & 0.0225 & 0.0144 & 0.0384 & 0.0195
+        & 0.1695 & 0.1124 & 0.2515 & 0.1386 \\
+        SASRec
+        & 0.0250 & 0.0147 & 0.0391 & 0.0193
+        & 0.0335 & 0.0210 & 0.0526 & 0.0272
+        & \bu{0.0435} & \ba{0.0325} & \bu{0.0613} & \ba{0.0383}
+        & 0.1430 & 0.0898 & 0.2262 & 0.1164 \\
+        HGN
+        & 0.0207 & 0.0130 & 0.0346 & 0.0174
+        & 0.0305 & 0.0195 & 0.0484 & 0.0252
+        & 0.0367 & 0.0253 & 0.0540 & 0.0308
+        & 0.0758 & 0.0481 & 0.1280 & 0.0649 \\
+        \midrule
+        TIGER
+        & 0.0255 & 0.0167 & 0.0398 & 0.0213
+        & 0.0353 & 0.0228 & 0.0554 & 0.0293
+        & 0.0243 & 0.0158 & 0.0390 & 0.0205
+        & 0.1811 & 0.1258 & 0.2627 & 0.1520 \\
+        %P5-CID (Too time consuming...)
+        %& 0.0xxx & 0.0xxx & 0.0xxx & 0.0xxx
+        %& 0.0xxx & 0.0xxx & 0.0xxx & 0.0xxx
+        %& 0.0xxx & 0.0xxx & 0.0xxx & 0.0xxx
+        %& 0.0xxx & 0.0xxx & 0.0xxx & 0.0xxx \\
+        % Yelp: Prompt 0 results:  {'hit@1': 0.006703690315796392, 'hit@5': 0.025598895862771517, 'hit@10': 0.04413262791232624, 'ndcg@5': 0.016095671465853598, 'ndcg@10': 0.022007670372388433}
+        % ml-1m: Prompt 0 results:  {'hit@1': 0.07185430463576159, 'hit@5': 0.19089403973509933, 'hit@10': 0.27433774834437086, 'ndcg@5': 0.13296286865476994, 'ndcg@10': 0.15982267718541696}
+        % Scientific: Prompt 0 results:  {'hit@1': 0.007002059429243895, 'hit@5': 0.022712562518387762, 'hit@10': 0.03626556830440326, 'ndcg@5': 0.014821143131494272, 'ndcg@10': 0.01916752487383327}
+        % Instruments: Prompt 0 results:  {'hit@1': 0.010689601142081165, 'hit@5': 0.0335486342032417, 'hit@10': 0.05231637041034837, 'ndcg@5': 0.022172395120923533, 'ndcg@10': 0.028197846611546448}
+        TIGER-SAS
+        & 0.0227 & 0.0148 & 0.0363 & 0.0192
+        & 0.0335 & 0.0222 & 0.0523 & 0.0282
+        & 0.0256 & 0.0161 & 0.0441 & 0.0220
+        & 0.1909 & \bu{0.1330} & 0.2743 & \ba{0.1598} \\
+        LETTER-TIGER
+        % Yelp_llama: Prompt 0 results:  {'hit@1': 0.008346751667707273, 'hit@5': 0.028917879793631494, 'hit@10': 0.04656435871315435, 'ndcg@5': 0.01861181131953932, 'ndcg@10': 0.024274462585048777}
+        % 0.0289 & 0.0186 & 0.0466 & 0.0242
+        % Instruments_llama: Prompt 0 results:  {'hit@1': 0.010428454534375598, 'hit@5': 0.03542888977872177, 'hit@10': 0.0554675394766622, 'ndcg@5': 0.023010270472077057, 'ndcg@10': 0.029424296191065562}
+        % Scientific_llama: Prompt 0 results:  {'hit@1': 0.007512013337256056, 'hit@5': 0.025517309012454643, 'hit@10': 0.04005099539080122, 'ndcg@5': 0.01643335751868674, 'ndcg@10': 0.021113149722396852}
+        % ml-1m llama "mean_results": {
+        %"hit@1": 0.06937086092715232,
+        %"hit@5": 0.19337748344370861,
+        %"hit@10": 0.27781456953642386,
+        %"ndcg@5": 0.13255856680181158,
+        %"ndcg@10": 0.15972945316477594
+    %},
+        & 0.0255 & 0.0164 & 0.0401 & 0.0211
+        & 0.0354 & 0.0230 & 0.0555 & 0.0294
+        & 0.0289 & 0.0186 & 0.0466 & 0.0243
+        & 0.1934 & 0.1326 & \bu{0.2778} & \bu{0.1597} \\
+        ETEGRec
+        & 0.0269 & 0.0172 & 0.0425 & 0.0222
+        & \ba{0.0385} & 0.0250 & \ba{0.0598} & \bu{0.0318}
+        % Yelp: INFO:root:Test Results: {'recall@1': 0.009333, 'recall@5': 0.033617, 'ndcg@5': 0.021374, 'recall@10': 0.053958, 'ndcg@10': 0.027888}
+        & 0.0336 & 0.0214 & 0.0540 & 0.0279
+        % ml-1m: INFO:root:Test Results: {'recall@1': 0.067881, 'recall@5': 0.195861, 'ndcg@5': 0.132476, 'recall@10': 0.278974, 'ndcg@10': 0.159364}
+        & \ba{0.1959} & 0.1325 & \ba{0.2790} & 0.1594 \\
+        \midrule
+        TIGER+$n_c=2$
+        & \bs{\bu{0.0274}} & \bs{\bu{0.0179}} & \bs{\bu{0.0426}} & \bs{\bu{0.0228}}
+        & \bs{\ba{0.0385}} & \bs{\bu{0.0253}} & \bs{0.0587} & \bs{\bu{0.0318}}
+        & \bs{0.0320} & \bs{0.0225} & \bs{0.0489} & \bs{0.0279}
+        & \bs{\bu{0.1950}} & \bs{\ba{0.1338}} & \bs{0.2742} & \bs{0.1594} \\
+         TIGER+$n_c=10$
+        & \bs{\ba{0.0284}} & \bs{\ba{0.0184}} & \bs{\ba{0.0442}}  & \bs{\ba{0.0235}}
+        &\bs{\ba{0.0385}} & \bs{\ba{0.0256}} & \bs{\bu{0.0594}}  & \bs{\ba{0.0323}}
+        & \bs{\ba{0.0444}} & \bs{\bu{0.0310}} & \bs{\ba{0.0621}} & \bs{\bu{0.0367}}
+        & \bs{0.1921} & \bs{0.1314} & \bs{0.2770} & \bs{0.1586} \\
+        \midrule
+         \itt{Gain (v.s TIGER)}
+         & \itt{11.4 \%} & \itt{10.2 \%} & \itt{11.1 \%} & \itt{10.3 \%}
+         & \itt{9.1 \%}  & \itt{12.3 \%} & \itt{7.2 \%}  & \itt{10.2 \%}
+         & \itt{82.7 \%} & \itt{96.2 \%} & \itt{59.2 \%} & \itt{79.0 \%}
+         & \itt{7.7 \%}  & \itt{6.4 \%}  & \itt{5.4  \%} & \itt{4.9 \%}
+        \\
+        \bottomrule
+    \end{tabular}
+    \end{small}
+\end{table*}
+
+
+We first evaluate the performance
+differences against baselines.
+We consider two settings:
+one with a single negative and
+one positive item (TIGER+$n_c=2$),
+and the other with 10 candidate items (TIGER+$n_c=10$).
+We use
+common recommendation metrics, Hit@K and NDCG@K,
+abbreviated as H@K and N@K, with
+$K \in \{5,10\}$. The results are reported in
+Table~\ref{tab:main-with-baseline}.
+Detailed comparison with multiple runs across different seeds are shown in Table~\ref{tab:metrics_multiple_seed} in \hyperref[sec:append:more-exp]{Appendix A}.
+
+As shown in Table~\ref{tab:main-with-baseline}, we observe
+that incorporating the multiple-choice
+task as an auxiliary objective
+yields significant performance
+improvements over the base model TIGER
+across all datasets.
+Additionally, the performance is competitive with
+mainstream generative
+models, even achieving the
+best ranking among all
+baselines on the
+\textit{Scientific} datasets.
+Except for \textit{MovieLens}, ``TIGER+$n_c=10$''
+consistently ranks among the
+best or second-best methods.
+Notably, our approach remains
+simple, interpretable,
+and does not rely on extensive hyperparameter
+tuning.
+TODO
+We attribute this improvement to
+a more robust
+and
+well-defined
+representation
+$g$, resulting from the integration
+of the multiple-choice auxiliary task.
+
+
+\subsubsection{Impact of Candidate Number}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\linewidth]{images/num_Scientific_tiger.pdf}
+    \includegraphics[width=0.49\linewidth]{images/num_Instruments_tiger.pdf} \\
+    \includegraphics[width=0.49\linewidth]{images/num_Yelp_tiger.pdf}
+    \includegraphics[width=0.49\linewidth]{images/num_ml-1m_tiger.pdf}
+    \caption[Performance v.s Number of Candidates.]{Performance
+	    (Hit@10 and NDCG@10) v.s Number of Candidates ($n_c$). Here, $n_c = 0$ indicates the
+    performance of base model TIGER specifically.}
+    \label{fig:num_performance}
+\end{figure}
+
+
+
+Subsequently, we conduct the performance study across
+different values of $n_c$.
+As shown in Figure~\ref{fig:num_performance},
+we observe a trend of performance improvement as $n_c$
+increases. When $n_c$ becomes excessively large, the performance begins to saturate. This suggests that the model may have already captured sufficient compositional patterns among items.
+Additional negative signals could become redundant.
+In addition, a larger number of candidates may increase
+the likelihood of including false
+negatives, defined as items unseen by the users, but aligned with their intents, thus resulting in a
+performance drop.
+
+In particular, when $n_c = 1$, we still observe improvements on several
+datasets. Although the gains are generally
+less significant, this
+suggests that explicitly learning positive signals between the
+training label $i_{u_t}$ and its corresponding sequence $s_{u_t}$ can
+already benefit the models at test time.
+
+\subsubsection{Model Confidence on Ground-Truth Labels}
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=0.98\textwidth]{images/LogLikelihoodTigerCombine.pdf}
+    \caption[Log likelihood vs Number of Candidates across different datasets.]{Log likelihood
+	    vs Number of Candidates ($n_c$) across different datasets.
+    The log-likelihood is computed via
+    the teacher forcing decoding. We aggregate the
+    values from the first semantic token
+    to EOS.
+    Here, $n_c = 0$ means
+    the base model TIGER specifically.}
+    \label{fig:loglike}
+\end{figure*}
+To understand how confidently our models perform
+on all testing samples,
+we probe into the likelihood of
+generating ground-truth next items.
+As shown in Figure~\ref{fig:loglike},
+when $n_c$ increases,
+we observe
+an overall improvement of median likelihood values
+across different datasets.
+As $n_c$ continues to grow, the likelihood values
+eventually begin to saturate.
+The growth trends align with the performance
+observed earlier (Figure~\ref{fig:num_performance}).
+Such consistency suggests that
+the model develops a higher confidence
+regarding the ground-truth items in the majority of
+testing samples.
+
+
+\subsubsection{Predicting Items with Different Frequency}
+\label{sec:exp:ablation:long-tail}
+Next, we examine the performance
+across items with different interaction
+frequency.
+Specifically,
+we evaluate on three test subsets,
+``popular,'' ``medium,'' and ``long-tail'',
+where
+the ground-truth items ($i_{u_t}$)
+have a training interaction frequency
+that falls within the top, middle and bottom one-third
+among all items. The data statistics are documented in Table~\ref{tab:stats-of-frequency}
+in \hyperref[sec:append:more-exp]{Appendix A}.
+
+The evaluation results are shown in Table~\ref{tab:long-tail}. Incorporating the
+multiple-choice auxiliary task consistently improves performance
+in popular settings, while causing no significant degradation
+in medium and long-tail subsets. This suggests that
+the auxiliary task enhances the model's discriminative ability to
+distinguish popular ground-truth items
+from other negative samples, without
+confusing unpopular cases. Even on \textit{Yelp}
+and \textit{MovieLens}, we observe
+performance improvements in the medium and
+long-tail subsets, with \textit{Yelp} exhibiting
+a notable growth.
+This improvement could stem from the model's successful capture
+of frequently repeated item interactions in \textit{Yelp},
+unlike the other three datasets where users consistently interact with unseen items.
+For \textit{Scientific} and \textit{Instruments}, the performance
+gains are more modest. This could be due to
+a greater difficulty of the
+medium and long-tail scenarios in
+these datasets.
+
+\begin{table}[ht]
+    \centering
+    \caption[Performance under different sequence splits based on the popularity of ground-truth items.]{Performance under different sequence splits based on the popularity of ground-truth items. The popular, medium, and long-tail splits are categorized
+    according to whether the ground-truth next item's interaction frequency in the training set falls into the top, middle, or bottom one-third of all items.
+    }
+    \label{tab:long-tail}
+    \begin{small}
+    \begin{tabular}{cc cccc}
+        \toprule
+        \multirow{2}{*}{\textbf{Datasets}} &
+        \multirow{2}{*}{\textbf{Splits}} &
+        \multicolumn{2}{c}{TIGER} &
+        \multicolumn{2}{c}{TIGER + $n_c=10$}\\
+        \cmidrule(lr){3-4}
+        \cmidrule(lr){5-6}
+        & & H@10 & N@10  & H@10 & N@10
+        \\
+        \midrule
+        \multirow{3}{*}{Scientific} & popular
+        & 0.0671 & 0.0359 & 0.0741 & 0.0396
+        \\
+        & medium
+        & 0.0025 & 0.0010 & 0.0037 & 0.0016
+        \\
+        & long-tail
+        & 0.0004 & 0.0002 & 0.0004 & 0.0001
+        \\
+        \midrule
+        \multirow{3}{*}{Instruments} & popular
+        & 0.0796 & 0.0421 & 0.0855 & 0.0466
+        \\
+        & medium
+        & 0.0028 & 0.0011 & 0.0024 & 0.0012
+        \\
+        & long-tail
+        & 0.0007 & 0.0003 & 0.0009 & 0.0004 \\
+        \midrule
+        \multirow{3}{*}{Yelp}
+        & popular
+        & 0.0613 & 0.0319 & 0.0768 & 0.0420
+        \\
+        & medium
+        & 0.0070 & 0.0041 & 0.0354 & 0.0245
+        \\
+        & long-tail
+        & 0.0038 & 0.0023 & 0.0432 & 0.0317 \\
+        \midrule
+        \multirow{3}{*}{MovieLens} & popular
+        & 0.3043 & 0.1794 & 0.3209 & 0.1866
+        \\
+        & medium
+        & 0.1678 & 0.0855 & 0.1770 & 0.0908
+        \\
+        & long-tail
+        & 0.0340 & 0.0155 & 0.0340 & 0.0194
+        \\
+        \bottomrule
+    \end{tabular}
+    \end{small}
+\end{table}
+
+\subsubsection{Performance on Different Sequence Length}
+\label{sec:exp:diff-seq}
+
+In this subsection,
+we further examine the performance difference across
+users with different sequence length. As shown in
+Figure~\ref{fig:different-seq-length}, we partition user
+sequences into short, medium, and long categories by roughly
+dividing them into three bins based on sequence length, and
+compare their performance against the base model TIGER.
+Among all datasets,
+incorporating the candidate set benefits performance
+for users with different sequence length, without exhibiting a
+clear bias toward any specific group.
+
+From Figure~\ref{fig:different-seq-length}, we also observe
+that the performance consistently
+declines as the sequence length increases
+for both TIGER and ``TIGER+$n_c=10$''. This is possibly driven by the increasing
+complexity and diversity of user intents in longer interaction
+histories.
+Notably, our framework still achieves the same degree of
+improvement over TIGER in these challenging settings,
+suggesting its robustness to long sequence scenarios.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\linewidth]{images/drawSeqScientific.pdf}
+    \includegraphics[width=0.49\linewidth]{images/drawSeqInstruments.pdf} \\
+    \includegraphics[width=0.49\linewidth]{images/drawSeqYelp.pdf}
+    \includegraphics[width=0.49\linewidth]{images/drawSeqMovieLens.pdf} \\
+    \caption[Performance difference across user sequence lengths.]{Performance
+    difference across user sequence lengths. ``Short'', ``Medium'', and ``Long'' correspond
+    to users whose sequence lengths fall in the bottom third, middle third, and top third
+    in the dataset, respectively. NDCG@10 is reported.}
+    \label{fig:different-seq-length}
+\end{figure}
+
+\subsubsection{Illustrative Examples}
+
+{\def\arraystretch{1.2}
+\begin{table}[ht]
+    \centering
+    \begin{footnotesize}
+    \begin{tabular}{l p{6.5cm}}
+    \toprule
+
+    \multirow{5}{*}{Interaction History}
+    & 1. Dangerous Liaisons (Drama, Romance) \\
+    & 2. Babe (Children's, Comedy, Drama) \\
+    & 3. Trainspotting (Drama) \\
+    & 4. Color Purple (Drama) \\
+    & 5. Papillon (Drama) \\
+    \midrule
+
+    \multirow{3}{*}{TIGER}    &
+    (1) Rain Man (Drama) \\
+    & (2) Apollo 13 (Drama) \\
+    & (3) Field of Dreams (Drama) \\
+
+    \midrule
+
+    \multirow{4}{*}{TIGER + $n_c=10$} &
+    \textbf{(1) E.T. the Extra-Terrestrial (Children's, Drama, Fantasy, Sci-Fi)} \\
+    & (2) Apollo 13 (Drama) \\
+    & (3) It's a Wonderful Life (Drama) \\
+
+    \bottomrule
+    \end{tabular}
+
+    \caption[An example of a correct prediction in our approach from MovieLens dataset.]{An example of
+	    a correct prediction in our approach from
+    MovieLens dataset. The interaction history is presented sequentially, with only the most recent five items displayed. We present the top-3 predictions for this sequence, where the ground-truth item is highlighted in bold. }
+    \label{tab:case_study_ml-1m}
+    \end{footnotesize}
+\end{table}
+}
+
+{\def\arraystretch{1.2}
+\begin{table*}[ht]
+    \centering
+    \begin{footnotesize}
+    \begin{tabular}{l p{12 cm}}
+    \toprule
+    \multirow{4}{*}{Interaction History}  &
+    1. Yamaha YPG-235 76-Key Portable Grand Piano \\
+    & 2. Yamaha OEM PKBB1 Adjustable Padded Keyboard X-Style Bench, Black, 19.5 inches \\
+    & 3. On-Stage KS7191 Classic Double-X Keyboard Stand \\
+    & 4. LyxPro HAS-30 Closed Back Over-Ear Professional Recording Headphones for Studio Monitoring, DJ and Home Entertainment,Black  \\
+    \midrule
+    \multirow{3}{*}{TIGER}    &
+    (1) Yamaha OEM PKBB1 Adjustable Padded Keyboard X-Style Bench, Black, 19.5 inches \\
+    & (2) M-Audio SP-2 - Universal Sustain Pedal with Piano Style Action For MIDI Keyboards, Digital Pianos \& More \\
+    & (3) RockJam Xfinity Heavy-Duty, Double-X, Pre-          Assembled, Infinitely Adjustable Piano Keyboard Stand with Locking Straps \\
+    \midrule
+    \multirow{4}{*}{TIGER + $n_c=10$} &
+    \ba{(1) Blue Yeti USB Microphone for PC, Mac, Gaming, Recording, Streaming, Podcasting, Studio and Computer Condenser Mic with Blue VO!CE effects, 4 Pickup Patterns, Plug and Play – Blackout}
+    \\
+    & (2) Enabled Dragonpad USA- 6" Microphone Studio Pop Filter with Clamp - BLK/WHT
+    \\
+    & (3) M-Audio SP-2 - Universal Sustain Pedal with Piano Style Action For MIDI Keyboards, Digital Pianos \& More
+    \\
+    \bottomrule
+    \end{tabular}
+    \caption[An example of a correct prediction in our approach from Instruments dataset.]{An example of a correct prediction in our approach from
+    Instruments dataset. The interaction history is presented sequentially. We present the top-3 predictions for this sequence, where the ground-truth item is highlighted in bold. }
+    \label{tab:case_study}
+    \end{footnotesize}
+\end{table*}
+}
+
+
+Apart from the overall performance comparison,
+we further present two illustrative examples to provide
+qualitative insights into
+how real-world datasets benefit
+from the auxiliary task, shown in Table~\ref{tab:case_study_ml-1m}
+and Table~\ref{tab:case_study}.
+
+In Table~\ref{tab:case_study_ml-1m},
+the user has watched movies that are mostly
+associated with the \textit{Drama} genre.
+As a result, TIGER produces three
+recommendations that are purely
+within the \textit{Drama} category.
+However, since a \textit{Children's} movie
+appears in the recent
+interaction history,
+our approach captures this
+signal in the user intent
+and additionally recommends
+a movie related to both the \textit{Children's} and
+\textit{Drama} categories.
+
+Another example is shown
+in Table~\ref{tab:case_study}, where
+the user interaction history consists of
+a piano, a keyboard, a keyboard stand,
+and recording headphones.
+Based on
+the sequence, original TIGER chooses to recommend
+keyboard-related accessories, which are
+semantically similar to the observed history.
+In contrast,
+TIGER with the auxiliary task predicts microphone
+and its accessory as top-2 choices,
+which are absent from the interaction history,
+but consistent with the user intent.
+
+These two examples suggest that the auxiliary task
+helps the model capture
+a higher level behavior intent, instead of
+relying solely on metadata semantic similarity between items.
+
+
+\subsection{In-depth Investigations}
+\label{sec:exp:ablation}
+
+In this subsection, we further investigate and provide
+a deeper understanding of our proposed framework.
+Specifically, we conduct a series of studies, including
+the exploration of relative importance between the tasks,
+compatibility with causal LM architecture,
+the impact of different candidate sampling strategies,
+and the behavior of the multiple-choice task.
+
+\subsubsection{Relative Importance of the Two Tasks}
+\label{sec:exp:ablation:diff-proportion}
+
+In our main experimental setup, each training sequence
+participates in both the main and auxiliary tasks within
+each training epoch, resulting in an identical proportion for both tasks.
+To further investigate the relative importance
+of the two tasks,
+we consider that
+each sample is
+assigned to either the main or auxiliary task via
+Bernoulli sampling, where the main task is selected with
+probability $p$, which corresponds to the main task proportion.
+A larger value of $p$ indicates
+the model has greater emphasis on the main task.
+When $p=0.5$, we reduce the setting to
+the original deterministic equal task proportion.
+
+As shown in
+Figure~\ref{fig:diff_proportion},
+we observe the performance decreases
+either when the auxiliary task is
+disproportionately higher or substantially lower
+compared to the main task.
+In general, the model demonstrates its peak
+effectiveness when the main task proportion is approximately 0.5.
+Although the optimal value may vary
+across different models and datasets,
+our findings suggest that the auxiliary and main task
+play equally important roles in the
+learning process, and their balance is critical for achieving optimal performance.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\linewidth]{images/diff_proportion_Scientific_tiger.pdf}
+    \includegraphics[width=0.49\linewidth]{images/diff_proportion_Yelp_tiger.pdf} \\
+    \caption[The performance of different task proportion between the main task and the auxiliary task.]{The
+	    performance of different task proportion
+    between the main task and the auxiliary task during training. The number of candidate set $n_c$ is fixed as $10$.
+    }
+    \label{fig:diff_proportion}
+\end{figure}
+
+
+\input{inputs/Experiments/4_3_6_LLM}
+\input{inputs/Experiments/4_3_7_CandidateSampling}
+\input{inputs/Experiments/4_3_8_Multiple_Choice}
+\input{inputs/Experiments/4_3_9_Hard_Help_Easy}
+

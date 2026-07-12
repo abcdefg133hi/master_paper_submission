@@ -1,0 +1,289 @@
+%%
+%% This is file `main.tex' based on `sample-sigconf.tex' (q.v. for spurce of that,
+%%
+%% IMPORTANT NOTICE:
+%%
+%% For the copyright see the original source file `sample-sigconf.tex'
+%% in the `Sample' folder.
+%%
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%%
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%%
+%% The first command in your LaTeX source must be the \documentclass command.
+
+%% NOTE that a single column version is required for
+%% submission and peer review. This can be done by changing
+%% the \doucmentclass[...]{acmart} in this template to
+%%\documentclass[manuscript,review,anonymous]{acmart}
+%% This version is used for drafting and final submission
+%%\documentclass[sigconf]{acmart}
+\documentclass[sigconf,review,anonymous]{acmart}
+
+\usepackage{multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{soul}
+\usepackage{cleveref}
+\usepackage{enumitem}
+\usepackage{bbding}
+\usepackage{dashrule}
+
+
+\input{inputs/macro}
+
+
+%\usepackage{framed}
+%\usepackage{amsmath}
+%%
+%% To ensure 100% compatibility, please check the white list of
+%% approved LaTeX packages to be used with the Master Article Template at
+%% https://www.acm.org/publications/taps/whitelist-of-latex-packages
+%% before creating your document. The white list page provides
+%% information on how to submit additional LaTeX packages for
+%% review and adoption.
+%% Fonts used in the template cannot be substituted; margin
+%% adjustments are not allowed.
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{XXXXXXX.XXXXXXX}
+
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[Conference acronym 'XX]{Make sure to enter the correct
+  conference title from your rights confirmation email}{June 03--05,
+  2018}{Woodstock, NY}
+%\acmConference[CIKM '26]{Proceedings of the 35th ACM International Conference on Information and Knowledge Management}{November 7--11, 2026}{Rome, Italy}
+
+%
+%  Uncomment \acmBooktitle if th title of the proceedings is different
+%  from ``Proceedings of ...''!
+%
+%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%  June 03--05, 2018, Woodstock, NY}
+\acmISBN{978-1-4503-XXXX-X/18/06}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+%%
+%% end of the preamble, start of the body of the document source.
+
+%% % Location of your graphics files for figures, here a sub-folder to the main project folder
+\graphicspath{{./images/}}
+
+
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+%\title{
+%The multiple-choice auxiliary task is a free
+%lunch for compositional generalization
+%in recommendation system}
+\title{Keep it Simple! A Multiple-Choice Task can Benefit Generative Recommendation}
+%Rethinking the Auxiliary Task on language based Sequential Model}
+
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+\author{Wei-Hsiang Huang}
+%\authornote{Both authors contributed equally to this research.}
+\email{ddavid200133@gmail.com}
+\orcid{0009-0009-0901-9668}
+%\author{G.K.M. Tobin}
+%\authornotemark[1]
+%\email{webmaster@marysville-ohio.com}
+\affiliation{%
+  \institution{National Taiwan University}
+%  \streetaddress{P.O. Box 1212}
+  \city{Taipei}
+%  \state{Ohio}
+  \country{Taiwan}
+%  \postcode{43017-6221}
+}
+
+\author{Leave as TODO}
+%\authornote{Both authors contributed equally to this research.}
+\email{placeholder@place.com}
+%\orcid{1234-5678-9012}
+%\author{G.K.M. Tobin}
+%\authornotemark[1]
+%\email{webmaster@marysville-ohio.com}
+\affiliation{%
+  \institution{National Taiwan University}
+%  \streetaddress{P.O. Box 1212}
+  \city{Taipei}
+%  \state{Ohio}
+  \country{Taiwan}
+%  \postcode{43017-6221}
+}
+
+\author{Leave as TODO}
+%\authornote{Both authors contributed equally to this research.}
+\email{placeholder@place.com}
+%\orcid{1234-5678-9012}
+%\author{G.K.M. Tobin}
+%\authornotemark[1]
+%\email{webmaster@marysville-ohio.com}
+\affiliation{%
+  \institution{National Taiwan University}
+%  \streetaddress{P.O. Box 1212}
+  \city{Taipei}
+%  \state{Ohio}
+  \country{Taiwan}
+%  \postcode{43017-6221}
+}
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+
+%\renewcommand{\shortauthors}{Trovato and Tobin, et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+Sequential recommendation has recently witnessed growing interest in generative retrieval.
+One of the most popular approaches is to autoregressively generate the semantic identifiers (SIDs) of items as recommendations.
+Existing efforts mainly
+rely on semantic alignment,
+sophisticated architectural designs,
+and extensive hyperparameter tuning.
+However, the conventional learning framework for generative models could have foundational limitations.
+%However, we argue that the fundamental limitation lies in the  original design of the learning framework for generative models.
+Specifically, most generative models directly predict target items without explicitly learning negative compositions and relative ranking signals.
+This is not well aligned with the philosophy of Bayesian personalized ranking~(BPR), which emphasizes the importance of relative rankings between positive and negative samples.
+
+In this paper, we show that adding a simple multiple-choice auxiliary task into the learning objective can effectively address this issue.
+%Our proposed framework only requires minimal adaptations, including the introduction of \textit{Task Identifiers} and \textit{Candidate Constructions}.
+With minimal adaptation, we introduce \textit{Task Identifiers} and \textit{Candidate Constructions} to synthesize training data for the multiple-choice auxiliary task.
+In addition, we provide theoretical analysis of the fundamental benefits of the multiple-choice auxiliary task from the perspectives of information theory and compositional generalization.
+Extensive experiments based on TIGER, a conventional generative recommendation model, demonstrate that our simple framework
+achieves improvements ranging from
+4.9\% to 79\% in NDCG@10 across four publicly available benchmark datasets.
+The resulting performance is also competitive with current state-of-the-art methods.
+\end{abstract}
+
+%%
+%% The code below is generated by the tool at: http://dl.acm.org/ccs.cfm
+%% Please copy and paste the code instead of the example below.
+%%
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10002951.10003317.10003347.10003350</concept_id>
+       <concept_desc>Information systems~Recommender systems</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Information systems~Recommender systems}
+
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{Generative Retrieval, Sequential Recommendation, Auxiliary Task, Compositional Generalization}
+
+%% The following are not a requirement, delete if not using
+%\received{20 February 2024}  %% inital submission date
+%\received[revised]{12 March 2024} %% interim new draft
+%\received[accepted]{5 June 2024}  %% publication version
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+\input{inputs/nocite}
+\input{inputs/1_Introduction}
+\input{inputs/2_RelatedWork}
+\input{inputs/3_Method}
+\input{inputs/4_Experiments}
+\input{inputs/5_Conclusions}
+
+
+
+\begin{acks}
+Acknowledgements go here. Delete enclosing begin/end markers if there are no acknowledgements.
+\end{acks}
+
+%%
+%% The next two lines define the bibliography style to be used, and
+%% the bibliography file.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references.bib}
+
+%%
+\end{document}
+\endinput
+%%
+%% End of file `main.tex'.

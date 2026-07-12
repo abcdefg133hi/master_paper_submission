@@ -1,0 +1,407 @@
+\section{Proposed Framework}
+\label{sec:method}
+
+In this chapter, we formally
+define the problem scope in this
+work and then present our
+proposed framework along with detailed
+analysis.
+We provide an
+illustration of
+the overall framework in
+Figure~\ref{fig:whole_structure}.
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=0.95\linewidth]{images/Make_it_simple_whole_structure.pdf}
+    \caption[The illustration of the overall framework.]{The overall framework of our approach
+    to integrate the multiple-choice task as an
+    auxiliary. In this illustration, we assume a candidate size of $n_c=3$.}
+    \label{fig:whole_structure}
+\end{figure*}
+
+\subsection{Problem Formulation \& Preliminary}
+
+\label{sec:method:prob}
+
+In this paper, we focus on the sequential recommendation task.
+Formally, let $u \in \mathcal{U}$ denote a user and $i_{u_t} \in \mathcal{I}$ represent the target next item with which the user $u$ interacts at time $t$. Let $g(\cdot)$ be a representation function that maps the user's interaction history sequence, $s_{u_t} = [i_{u_1}, i_{u_2}, \dots, i_{u_{t-1}}] \in \mathcal{S}_u$, to a latent representation $h_{u_t} \in \mathbb{R}^{D}$. The objective of the recommendation system is to learn a well-behaved representation $h_{u_t} = g(s_{u_t})$ and a scoring function $s(h, i)$ such that
+the ground-truth next item $i_{u_t}$ is
+ranked as high as possible.
+
+\subsubsection{The Structure of Generative Retrieval}
+
+\iffalse
+\begin{figure}
+    \centering
+    \includegraphics[width=0.99\linewidth]{images/RQ-VAE.pdf}
+    \caption[The illustration of the SID construction.]{The illustration of the SID construction using RQ-VAE method.}
+    \label{fig:rq_vae_illustration}
+\end{figure}
+\fi
+
+For generative models~\cite{rajput2023recommendersystemsgenerativeretrieval,10.1145/3627673.3679569,10.1145/3726302.3729989},
+SIDs are constructed from a sequence of
+semantic tokens
+based on their
+semantic meaning.
+In this paper, we focus on using RQ-VAE~\cite{zeghidour2021soundstream,rajput2023recommendersystemsgenerativeretrieval} to
+obtain semantic tokens.
+Specifically,
+%as shown in Figure~\ref{fig:rq_vae_illustration},
+the semantic
+embedding $\mathbf{s}$
+is first encoded to its latent representation $\mathbf{r}$ by
+the encoder component of the autoencoder:
+\begin{equation}
+    \mathbf{r} = \mathrm{Encoder}_{\rm VAE} (\mathbf{s}) \, ,
+\end{equation}
+Subsequently, an $m$-level residual quantization
+is applied to hierarchically generate the codewords, $(q^1, \, q^2, \ldots , q^m)$,
+by:
+\begin{equation}
+\left\{
+\begin{aligned}
+& q^l = \arg\min_k \left\| \mathbf{r}^l - \mathbf{v}_k^{l} \right\|^2 \\
+& \mathbf{r}^{l+1} = \mathbf{r}^{l} - \mathbf{v}^l_{q^l}.
+\end{aligned}
+\right.
+\end{equation}
+Here, the first layer residual $\mathbf{r}^1$ is the latent representation
+$\mathbf{r}$, and $\mathbf{v}_k^l$ is the centroid of the $k$-th codeword
+at codebook level $l$. We may aggregate the centroid obtained
+in each level to form the reconstructed latent $\hat{\mathbf{r}}$,
+and apply the decoder component to reconstruct the semantic embeddings
+$\hat{\mathbf{s}}$.
+\begin{equation}
+\left\{
+\begin{aligned}
+& \hat{\mathbf{r}} = \sum_{l=1}^m \mathbf{v}^l_{q^l}. \\
+& \hat{\mathbf{s}} = \mathrm{Decoder}_{\rm VAE} (\hat{\mathbf{r}}).
+\end{aligned}
+\right.
+\end{equation}
+The codebooks are optimized to reconstruct the
+semantic embeddings and each layer of residuals
+as accurately as possible.
+\begin{equation}
+\left\{
+\begin{aligned}
+&\mathcal{L}_{\mathrm{Recon}}
+=
+\left\| \mathbf{s}-\hat{\mathbf{s}} \right\|^2,
+\\
+&\mathcal{L}_{\mathrm{RQ}}
+=
+\sum_{l=1}^{m}
+\left\|
+\mathrm{sg}[\ba{r}^{l}] - \ba{v}_{q^l}^l
+\right\|^2
++
+\mu
+\left\|
+\ba{r}^{l} - \mathrm{sg}[\ba{v}_{q^l}^l]
+\right\|^2,
+\\
+&\mathcal{L}_{\mathrm{RQ\text{-}VAE}}
+=
+\mathcal{L}_{\mathrm{Recon}} +
+\mathcal{L}_{\mathrm{RQ}}
+\end{aligned}
+\right.
+\end{equation}
+where $\mathrm{sg}$ denotes the stop gradient and
+$\mu$ is a hyperparameter.
+To address the collision issue,
+we adopt the Uniform Semantic Mapping proposed
+by LC-Rec~\cite{zheng2024adaptinglargelanguagemodels},
+at the last layer $m$.
+
+Once the RQ-VAE is fully trained, every
+item is mapped to its corresponding semantic tokens:
+\begin{equation}
+    \text{RQ-VAE} (i_{u_t}) = (q^1_{i_{u_t}}, \, q^2_{i_{u_t}},\, \ldots, \, q^m_{i_{u_t}})\, .
+\end{equation}
+An item's SID is constructed by concatenating these semantic tokens,
+and the user sequence $s_{u_t}$ is then transformed
+into the concatenation of the SIDs of interacted items.
+The learning objective $\mathcal{L}_{\rm main}$
+is formulated as the negative log-likelihood:
+\begin{equation}
+    \mathcal{L}_{\rm main} = - \sum_{\substack{s_{u_t} \in \mathcal{S}_u \\ u \in \mathcal{U}}} \sum_{l=1}^m
+    \log P(q^l_{i_{u_t}} \, | \, q^{< l}_{i_{u_t}}, \, s_{u_t}) \, ,
+    \label{eq:main_obobjective}
+\end{equation}
+where $q^{< l}_{i_{u_t}}$ denotes the semantic tokens
+before $q^l_{i_{u_t}}$.
+The score
+function $s(h_{u_t}, i)$ is then modeled as the beam score
+in the autoregressive generation process with beam search.
+
+\subsection{Multiple-Choice Auxiliary Task}
+
+\label{sec:method:mul-choice}
+
+We design the multiple-choice auxiliary task by extending
+the representation function $g$ to additionally condition
+on the candidate set $c_{u_t}$.
+
+\begin{equation}
+g(s_{u_t}) \rightarrow g(s_{u_t}, c_{u_t}), \quad i_{u_t} \in c_{u_t} \, .
+\end{equation}
+
+The multiple-choice task is introduced as an auxiliary to the main sequential recommendation task where both tasks
+share the same representation function $g$.
+For the main task, the candidate set is not used, and the
+model reduces to the original formulation $g(s_{u_t})$.
+
+\subsubsection{Task Identifiers}
+\label{sec:method:mul-choice:identifier}
+
+To distinguish between
+the two tasks, we introduce task identifiers
+along with a separator token.
+We incorporate a
+mechanism similar to
+prefix-tuning~\cite{li-liang-2021-prefix}, by prepending a learnable
+header token, $p_1$ or $p_2$, in front of the user history sequence, where $p_1$ and $p_2$
+denote the main task and the auxiliary task, respectively.
+Also, a separating token $p_3$ is introduced to mark the boundary between
+the history sequence and
+the candidate set.
+
+\begin{align}
+\label{eq:inputs}
+Inputs =
+\begin{cases}
+[p_1 \,s_{u_t}], & \text{for the main task} \\
+[p_2 \,s_{u_t} \,p_3\, c_{u_t}], & \text{for the auxiliary task} \, .
+\end{cases}
+\end{align}
+The three special tokens, $p_1$, $p_2$ and $p_3$,
+possess their own independent token embeddings, and
+the models are expected to learn suitable
+representations that help distinguish the tasks
+and separate the history sequence from the candidates.
+
+\subsubsection{Candidate Construction for Auxiliary Task}
+The candidate set $c_{u_t}$ with $n_c$ items is formed by combining the ground truth item $i_{u_t}$ and $n_c - 1$ negative
+examples uniformly sampled from any unseen items as:
+
+\begin{equation}
+\begin{aligned}
+c_{u_t} &= neg_{u_t} \cup \{ i_{u_t} \} \\
+neg_{u_t} &\sim \mathcal{I} \setminus (s_{u_t} \cup \{ i_{u_t} \})\,.
+\end{aligned}
+\end{equation}
+After sampling, the candidate items are randomly shuffled and then arranged in a sequential order, one item at a time, $c_{u_t} = ( c_1 c_2 \ldots c_{n_c})$\footnote{Here, $c_i$ represents the SID of the corresponding item.}.
+The goal of the auxiliary task is to select
+the positive item $i_{u_t}$ from the candidate set
+$c_{u_t}$. The candidate set is dynamically refreshed
+for each sequence $s_{u_t}$ in each epoch.
+In a special case when $n_c=1$,
+$neg_{u_t} = \emptyset$ is an empty set. Therefore,
+the objective can be reinterpreted as an
+answer-memorization task.
+
+\subsubsection{Training Objective}
+The multiple-choice auxiliary task can be
+naturally formulated as sequence-to-sequence problems,
+conditioned both on the historical sequence
+and the candidate set.
+Therefore, we can expand the training objective in Equation~\ref{eq:main_obobjective} as:
+\begin{equation}
+    \mathcal{L}_{\rm aux} = - \sum_{\substack{s_{u_t} \in \mathcal{S}_u \\ u \in \mathcal{U}}}  \sum_{l=1}^m
+    \log P(q^l_{i_{u_t}} \, | \, q^{< l}_{i_{u_t}}, \, s_{u_t}, \,c_{u_t}) \, .
+\end{equation}
+Combining the original main task objective
+$\mathcal{L}_{\rm main}$,
+the overall training loss $\mathcal{L}$ is the sum
+of both:
+\begin{equation}
+    \mathcal{L} = \mathcal{L}_{\rm main} + \mathcal{L}_{\rm aux} \, .
+\end{equation}
+In a training epoch, each training sequence ($s_{u_t}$) is
+used once for the main task and
+once for the auxiliary task.
+Each batch is then randomly constructed
+from the combined training samples,
+regardless of the task type.
+
+
+\subsection{Discussion on the Benefit}
+We discuss the benefit in the view of information theory and compositional generalization.
+
+\iffalse
+
+
+\section{Theoretical Analysis}
+
+\label{sec:method:analysis}
+
+Here we examine the
+advantages and fundamental benefits brought by the
+multiple-choice auxiliary task.
+
+\subsection{The Viewpoint of Information Theory}
+\label{sec:method:analysis:information}
+First, we start to analyze
+the advantage from
+the perspective of information theory.
+Before integrating the auxiliary task,
+the model is trained to maximize the
+mutual information $I(G;I^+)$
+between its latent representations
+$G = g(S)$ and the target next-item $I^+$.
+Here, we denote $S$ and $I^+$ as the
+random variables representing the historical sequence
+and the target positive item, respectively.
+
+When incorporating the candidate set
+$C$, the latent representation is
+expanded to $G = g(S, C)$.
+For $n_c > 1$, the candidate
+set contains negative items,
+$C = \{ I^+, I^-\} = \{ I^+,\, I^-_{1}, \, \ldots,\, I^-_{n_c-1}\}$.
+The model is asked to
+select $I^+$ instead of all other negative items
+in $I^-$.
+That is,
+we implicitly impose an information bottleneck~\cite{tishby2000informationbottleneckmethod} to maximize the mutual information
+with $I^+$ while minimizing the mutual information
+with $I^-$ as:
+
+\begin{equation}
+    max_{g} [ \, I(G;I^+ \mid C \,) - \beta I(G;I^- \mid C \,)\, ] \, ,
+    \label{eq:ib_all}
+\end{equation}
+where $\beta$ is an implicit Lagrange multiplier.
+Equation~\ref{eq:ib_all} aligns with
+the philosophy of
+BPR~\cite{rendle2012bprbayesianpersonalizedranking}
+ranking, as the latent representation is learned
+to prefer positive item to negative items.
+Since we still preserve the main
+task, whose target is to maximize $I(G;I^+)$,
+we may further assume that the model will also converge
+to maximize $I(G;I^+ \mid C)$. In this case,
+we naturally have
+
+\begin{equation}
+    \beta I(G;I^- \mid C \,)  \ll I(G;I^+ \mid C \,) \, ,
+    \label{eq:ib_small}
+\end{equation}
+as the model starts to converge.
+
+
+From Equation~\ref{eq:ib_small},
+we can regard negative
+items as small noise perturbation.
+To remain consistent predictions across
+different negative items,
+$g$ should be robust.
+This perspective is particularly useful in recommendation, where the user sequence
+may contain items that
+do not perfectly match the user's current intent.
+
+
+\subsection{Facilitating Compositional Generalization}
+\label{sec:method:analysis:composition}
+
+Beyond the perspective of information
+theory, incorporating candidate items as
+inputs introduces a natural structure
+that facilitates compositional
+generalization. To formalize this viewpoint,
+we define a function
+$\tilde{g}$ that constructs representations for
+a input sequence of $n$ items:
+\begin{equation}
+    \tilde{g} (i_1, i_2, \ldots, i_n) = h, \, i_x \in \mathcal{I} \, .
+\end{equation}
+The items within this function $\tilde{g}$ can be either historical items or candidate items.
+A real recommendation representation function
+$g$ can be conceptualized as applying padding or pruning mechanisms
+to achieve the form of $\tilde{g}$.
+
+\begin{lemma}
+
+Given a training distribution $P$ and test
+distribution $Q$, let us consider $\tilde{g}$
+to be a hierarchical compositional representation, which can
+be represented as a composite function with multiple
+compositional representation functions~\cite{wiedemer2023compositional} $\tilde{g}_j$,
+\begin{equation}
+	\tilde{g} = \tilde{g}_L \circ \tilde{g}_{L-1} \circ \ldots \circ \tilde{g}_1.
+\end{equation}
+Let us further assume $\tilde{g}$ is optimized under $P$, such that
+the gradient $\partial \tilde{g}_j / \partial \tilde{g}_{j-1}$
+of any hidden states propagated from $P$ is accurate w.r.t. the ground-truth
+recommendation process.
+Then, $\tilde{g}$ can generalize
+to $Q$ if $P$ contains sufficient support in terms of
+Definition~\ref{def:hierarchical-sufficient-support-compact},
+defined in Section~\ref{sec:append:proof-of-composed},
+with respect to the hierarchical compositional representation of
+$\tilde{g}$.
+\label{lemma:composed}
+
+\end{lemma}
+Adapted from~\cite{wiedemer2023compositional}, we
+extend the definition of sufficient support and subsequently provide
+the construction and the proof into the generative
+recommendation setting in Section~\ref{sec:append:proof-of-composed}.
+
+To put it simply,
+compositional generalization of $\tilde{g}$
+is guaranteed when the training distribution sufficiently covers diverse semantics of item
+combinations.
+However, in real-world scenarios, the training distribution
+is highly sparse, and many item pairs rarely or never co-occur.
+For instance, users interested in guitars are
+more likely to purchase relevant accessories rather than items related to orchestra.
+This leads to insufficient
+observations for compositions
+between guitars and orchestra,
+and yields weak generalization for such unseen
+combinations.
+The situation can potentially be even worse,
+when items share
+similar semantic information but exhibit
+different behavioral patterns. The
+ill-defined function $\tilde{g}$ may induce
+unintended correlations.
+Since $P$ lacks the composition for these
+unrelated items, predefined semantics force
+them to share a similar representation,
+leading to incorrect recommendations.
+
+The multiple-choice task then expands the training
+distribution $P$ by providing candidate items, and requiring the model to select the correct one.
+Through this process, the model starts to capture
+the compositions between items driven by different behavioral intents, which
+significantly diversifies the semantics of item combinations in the augmented training distribution.
+As a result, the model develops clearer, more well-defined representations $\tilde{g}$, which
+boosts its ability to generalize to the unseen test distribution $Q$.
+
+\iffalse
+In particular, since $i_{u_t} \in c_{u_t}$, the auxiliary
+task also forces the model to learn the
+positive signal between history
+$s_{u_t}$ and target $i_{u_t}$.
+This is crucial because
+the training labels could
+become part of the input sequence.
+While the previous sequential task
+constructions
+often overlook
+these positive compositions,
+the multiple-choice task can also effectively
+bridge the gap.
+\fi
+
+
+\input{contents/Methodology/Lemma1_Construction}
+%\input{contents/Methodology/Lemma1_Construction_conservative}
+
+\fi

@@ -1,0 +1,97 @@
+\subsubsection{Different Candidate Sampling Strategies}
+\label{sec:exp:ablation:diff-sampling}
+
+In our main setting, we adopt uniform sampling to construct the candidate set.
+To better understand how different
+sampling strategies affect model behavior, we consider four different candidate
+construction settings for the in-depth analysis:
+\begin{itemize}
+    \item \textbf{Uniform:} Candidates are derived by the original
+uniform sampling strategy.
+    \item \textbf{Long-tail:} Candidates consist entirely of long-tail items with the same definition as in Section~\ref{sec:exp:ablation:long-tail}.
+    \item \textbf{Warm-set:} Candidates consist entirely of warm-set items, defined as non-long-tail items.
+    \item \textbf{Dynamic:} Candidates are sampled using a dynamic strategy that gradually shifts from long-tail items to warm-set items. Specifically,
+    the Bernoulli probability of sampling
+    from long-tail items is
+    $p = e^{-e_p/T}$,
+    with the corresponding probability of sampling from warm-set items given by
+    $1-p$, where $e_p$ represents the current
+    epoch and
+    $T$ is a hyperparameter, set to $100$.
+\end{itemize}
+
+\begin{table*}[ht]
+\centering
+\caption[The overall performance for different sampling strategies.]{The overall performance for different
+sampling strategies. ($n_c=10$)}
+\label{tab:diff-cand-samples}
+\begin{small}
+\begin{tabular}{lcccccccc}
+\toprule
+\multirow{2}{*}{Methods} &
+\multicolumn{2}{c}{Scientific} &
+\multicolumn{2}{c}{Instruments} &
+\multicolumn{2}{c}{Yelp} &
+\multicolumn{2}{c}{MovieLens}
+\\
+\cmidrule(lr){2-9}
+& Hit@10 & NDCG@10 & Hit@10 & NDCG@10
+& Hit@10 & NDCG@10 & Hit@10 & NDCG@10 \\
+\midrule
+Uniform
+& 0.0442 & 0.0235
+& 0.0594 & 0.0323
+& 0.0621 & 0.0367
+& 0.2770 & 0.1586 \\
+Long-tail
+& 0.0445 & 0.0239
+& 0.0594 & 0.0321
+& 0.0629 & 0.0368
+& 0.2664 & 0.1517 \\
+Warm-set
+& 0.0452 & 0.0243
+& 0.0588 & 0.0318
+& 0.0604 & 0.0353
+& 0.2737 & 0.1588 \\
+Dynamic
+& 0.0458 & 0.0247
+& 0.0590 & 0.0320
+& 0.0623 & 0.0364
+& 0.2740 & 0.1602 \\
+
+\bottomrule
+\end{tabular}
+\end{small}
+\end{table*}
+As shown in Table~\ref{tab:diff-cand-samples},
+except for the dense \textit{MovieLens} dataset,
+we observe that long-tail sampling achieves comparable performance
+to uniform or warm-set sampling.
+This indicates that incorporating the multiple-choice auxiliary task helps the
+model establish better comparative relationships
+between sequences and long-tail items, and that the
+learned compositions may further generalize to other negative signals.
+On the other hand, on the \textit{MovieLens} dataset, warm-set or uniform sampling yields
+better performance than long-tail sampling. This could be because the main task
+training sequences already contain sufficient long-tail items,
+allowing the model to thoroughly learn the comparative signals
+among items. In contrast, the model is more likely to confuse positive items
+with warm-set negatives when it is trained only on the main task.
+Therefore, separating these warm-set negatives becomes more crucial.
+
+In our experiments, we also examine the dynamic setting
+by gradually shifting from long-tail sampling to
+warm-set sampling. Under this strategy, we observe that
+introducing warm-set negatives in the later stages
+can successfully improve the performance over pure long-tail
+sampling on the \textit{MovieLens} dataset.
+However, across all datasets, the resulting performance does not yield
+significant gains compared to the uniform
+setting.
+This finding suggests that
+the benefits from dynamic scheduling are
+marginal, and a static uniform sampling strategy
+may already be sufficient.
+
+
+

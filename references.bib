@@ -1,0 +1,737 @@
+@periodical{bush:1945:awmt,
+    title = {As We May Think},
+    journal = {The Atlantic Monthly},
+    organization = {The Atlantic},
+    volume = {176},
+    number = {1},
+    pages = {101--108},
+    year = {1945},
+    url = {http://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/},
+    lastaccessed = {August 7, 2023}
+}
+
+@inproceedings{rajput2023recommendersystemsgenerativeretrieval,
+ author = {Rajput, Shashank and Mehta, Nikhil and Singh, Anima and Hulikal Keshavan, Raghunandan and Vu, Trung and Heldt, Lukasz and Hong, Lichan and Tay, Yi and Tran, Vinh and Samost, Jonah and Kula, Maciej and Chi, Ed and Sathiamoorthy, Maheswaran},
+ booktitle = {Advances in Neural Information Processing Systems},
+ editor = {A. Oh and T. Naumann and A. Globerson and K. Saenko and M. Hardt and S. Levine},
+ pages = {10299--10315},
+ publisher = {Curran Associates, Inc.},
+ title = {Recommender Systems with Generative Retrieval},
+ url = {https://proceedings.neurips.cc/paper_files/paper/2023/file/20dcab0f14046a5c6b02b61da9f13229-Paper-Conference.pdf},
+ volume = {36},
+ year = {2023}
+}
+
+@inproceedings{10.1145/3583780.3615017,
+author = {Li, Lei and Zhang, Yongfeng and Chen, Li},
+title = {Prompt Distillation for Efficient LLM-based Recommendation},
+year = {2023},
+isbn = {9798400701245},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3583780.3615017},
+doi = {10.1145/3583780.3615017},
+abstract = {Large language models (LLM) have manifested unparalleled modeling capability on various tasks, e.g., multi-step reasoning, but the input to these models is mostly limited to plain text, which could be very long and contain noisy information. Long text could take long time to process, and thus may not be efficient enough for recommender systems that require immediate response. In LLM-based recommendation models, user and item IDs are usually filled in a template (i.e., discrete prompt) to allow the models to understand a given task, but the models usually need extensive fine-tuning to bridge the user/item IDs and the template words and to unleash the power of LLM for recommendation. To address the problems, we propose to distill the discrete prompt for a specific task to a set of continuous prompt vectors so as to bridge IDs and words and to reduce the inference time. We also design a training strategy with an attempt to improve the efficiency of training these models. Experimental results on three real-world datasets demonstrate the effectiveness of our PrOmpt Distillation (POD) approach on both sequential recommendation and top-N recommendation tasks. Although the training efficiency can be significantly improved, the improvement of inference efficiency is limited. This finding may inspire researchers in the community to further improve the inference efficiency of LLM-based recommendation models.},
+booktitle = {Proceedings of the 32nd ACM International Conference on Information and Knowledge Management},
+pages = {1348–1357},
+numpages = {10},
+keywords = {top-N recommendation, sequential recommendation, recommender systems, prompt distillation, large language models, generative recommendation, explainable recommendation},
+location = {Birmingham, United Kingdom},
+series = {CIKM '23}
+}
+
+@article{hou2024bridging,
+  title={Bridging Language and Items for Retrieval and Recommendation},
+  author={Hou, Yupeng and Li, Jiacheng and He, Zhankui and Yan, An and Chen, Xiusi and McAuley, Julian},
+  journal={arXiv preprint arXiv:2403.03952},
+  year={2024}
+}
+
+@article{10.1145/2827872,
+author = {Harper, F. Maxwell and Konstan, Joseph A.},
+title = {The MovieLens Datasets: History and Context},
+year = {2015},
+issue_date = {January 2016},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {5},
+number = {4},
+issn = {2160-6455},
+url = {https://doi.org/10.1145/2827872},
+doi = {10.1145/2827872},
+abstract = {The MovieLens datasets are widely used in education, research, and industry. They are downloaded hundreds of thousands of times each year, reflecting their use in popular press programming books, traditional and online courses, and software. These datasets are a product of member activity in the MovieLens movie recommendation system, an active research platform that has hosted many experiments since its launch in 1997. This article documents the history of MovieLens and the MovieLens datasets. We include a discussion of lessons learned from running a long-standing, live research platform from the perspective of a research organization. We document best practices and limitations of using the MovieLens datasets in new research.},
+journal = {ACM Trans. Interact. Intell. Syst.},
+month = dec,
+articleno = {19},
+numpages = {19},
+keywords = {Datasets, MovieLens, ratings, recommendations}
+}
+
+@inproceedings{10.1145/3627673.3679569,
+author = {Wang, Wenjie and Bao, Honghui and Lin, Xinyu and Zhang, Jizhi and Li, Yongqi and Feng, Fuli and Ng, See-Kiong and Chua, Tat-Seng},
+title = {Learnable Item Tokenization for Generative Recommendation},
+year = {2024},
+isbn = {9798400704369},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3627673.3679569},
+doi = {10.1145/3627673.3679569},
+abstract = {Utilizing powerful Large Language Models (LLMs) for generative recommendation has attracted much attention. Nevertheless, a crucial challenge is transforming recommendation data into the language space of LLMs through effective item tokenization. Current approaches, such as ID, textual, and codebook-based identifiers, exhibit shortcomings in encoding semantic information, incorporating collaborative signals, or handling code assignment bias. To address these limitations, we propose LETTER (a LEarnable Tokenizer for generaTivE Recommendation), which integrates hierarchical semantics, collaborative signals, and code assignment diversity to satisfy the essential requirements of identifiers. LETTER incorporates Residual Quantized VAE for semantic regularization, a contrastive alignment loss for collaborative regularization, and a diversity loss to mitigate code assignment bias. We instantiate LETTER on two models and propose a ranking-guided generation loss to augment their ranking ability theoretically. Experiments on three datasets validate the superiority of LETTER, advancing the state-of-the-art in the field of LLM-based generative recommendation.},
+booktitle = {Proceedings of the 33rd ACM International Conference on Information and Knowledge Management},
+pages = {2400–2409},
+numpages = {10},
+keywords = {LLMs for recommendation, generative recommendation, item tokenization, learnable tokenizer},
+location = {Boise, ID, USA},
+series = {CIKM '24}
+}
+
+
+@INPROCEEDINGS{kang2018selfattentivesequentialrecommendation,
+  author={Kang, Wang-Cheng and McAuley, Julian},
+  booktitle={2018 IEEE International Conference on Data Mining (ICDM)},
+  title={Self-Attentive Sequential Recommendation},
+  year={2018},
+  volume={},
+  number={},
+  pages={197-206},
+  keywords={Adaptation models;Context modeling;Task analysis;Recommender systems;Markov processes;Recurrent neural networks;Predictive models;Sequential Recommendation;Collaborative Filtering},
+  doi={10.1109/ICDM.2018.00035}}
+
+@inproceedings{ni2022sentence,
+  title={Sentence-t5: Scalable sentence encoders from pre-trained text-to-text models},
+  author={Ni, Jianmo and Abrego, Gustavo Hernandez and Constant, Noah and Ma, Ji and Hall, Keith and Cer, Daniel and Yang, Yinfei},
+  booktitle={Findings of the association for computational linguistics: ACL 2022},
+  pages={1864--1874},
+  year={2022}
+}
+
+@inproceedings{10.1145/3340531.3411954,
+author = {Zhou, Kun and Wang, Hui and Zhao, Wayne Xin and Zhu, Yutao and Wang, Sirui and Zhang, Fuzheng and Wang, Zhongyuan and Wen, Ji-Rong},
+title = {S3-Rec: Self-Supervised Learning for Sequential Recommendation with Mutual Information Maximization},
+year = {2020},
+isbn = {9781450368599},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3340531.3411954},
+doi = {10.1145/3340531.3411954},
+abstract = {Recently, significant progress has been made in sequential recommendation with deep learning. Existing neural sequential recommendation models usually rely on the item prediction loss to learn model parameters or data representations. However, the model trained with this loss is prone to suffer from data sparsity problem. Since it overemphasizes the final performance, the association or fusion between context data and sequence data has not been well captured and utilized for sequential recommendation.To tackle this problem, we propose the model S3-Rec, which stands for Self-Supervised learning for Sequential Recommendation, based on the self-attentive neural architecture. The main idea of our approach is to utilize the intrinsic data correlation to derive self-supervision signals and enhance the data representations via pre-training methods for improving sequential recommendation. For our task, we devise four auxiliary self-supervised objectives to learn the correlations among attribute, item, subsequence, and sequence by utilizing the mutual information maximization (MIM) principle. MIM provides a unified way to characterize the correlation between different types of data, which is particularly suitable in our scenario. Extensive experiments conducted on six real-world datasets demonstrate the superiority of our proposed method over existing state-of-the-art methods, especially when only limited training data is available. Besides, we extend our self-supervised learning method to other recommendation models, which also improve their performance.},
+booktitle = {Proceedings of the 29th ACM International Conference on Information \& Knowledge Management},
+pages = {1893–1902},
+numpages = {10},
+keywords = {mutual information maximization, self-supervised learning, sequential recommendation},
+location = {Virtual Event, Ireland},
+series = {CIKM '20}
+}
+
+@INPROCEEDINGS{zheng2024adaptinglargelanguagemodels,
+  author={Zheng, Bowen and Hou, Yupeng and Lu, Hongyu and Chen, Yu and Zhao, Wayne Xin and Chen, Ming and Wen, Ji-Rong},
+  booktitle={2024 IEEE 40th International Conference on Data Engineering (ICDE)},
+  title={Adapting Large Language Models by Integrating Collaborative Semantics for Recommendation},
+  year={2024},
+  volume={},
+  number={},
+  pages={1435-1448},
+  keywords={Adaptation models;Vocabulary;Vector quantization;Large language models;Semantics;Collaboration;Task analysis;Large Language Model;Semantic Integration;Sequential Recommendation},
+  doi={10.1109/ICDE60146.2024.00118}}
+
+
+@inproceedings{lee2022autoregressive,
+  title={Autoregressive image generation using residual quantization},
+  author={Lee, Doyup and Kim, Chiheon and Kim, Saehoon and Cho, Minsu and Han, Wook-Shin},
+  booktitle={Proceedings of the IEEE/CVF conference on computer vision and pattern recognition},
+  pages={11523--11532},
+  year={2022}
+}
+
+@inproceedings{Petrov_2023, series={RecSys '23},
+   title={gSASRec: Reducing Overconfidence in Sequential Recommendation Trained with Negative Sampling},
+   url={http://dx.doi.org/10.1145/3604915.3608783},
+   DOI={10.1145/3604915.3608783},
+   booktitle={Proceedings of the 17th ACM Conference on Recommender Systems},
+   publisher={ACM},
+   author={Petrov, Aleksandr Vladimirovich and Macdonald, Craig},
+   year={2023},
+   month=sep, pages={116–128},
+   collection={RecSys '23}
+}
+
+@inproceedings{liao2024llaralargelanguagerecommendationassistant,
+author = {Liao, Jiayi and Li, Sihang and Yang, Zhengyi and Wu, Jiancan and Yuan, Yancheng and Wang, Xiang and He, Xiangnan},
+title = {LLaRA: Large Language-Recommendation Assistant},
+year = {2024},
+isbn = {9798400704314},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3626772.3657690},
+doi = {10.1145/3626772.3657690},
+abstract = {Sequential recommendation aims to predict users' next interaction with items based on their past engagement sequence. Recently, the advent of Large Language Models (LLMs) has sparked interest in leveraging them for sequential recommendation, viewing it as language modeling. Previous studies represent items within LLMs' input prompts as either ID indices or textual metadata. However, these approaches often fail to either encapsulate comprehensive world knowledge or exhibit sufficient behavioral understanding. To combine the complementary strengths of conventional recommenders in capturing behavioral patterns of users and LLMs in encoding world knowledge about items, we introduce Large Language-Recommendation Assistant (LLaRA). Specifically, it uses a novel hybrid prompting method that integrates ID-based item embeddings learned by traditional recommendation models with textual item features. Treating the "sequential behaviors of users" as a distinct modality beyond texts, we employ a projector to align the traditional recommender's ID embeddings with the LLM's input space. Moreover, rather than directly exposing the hybrid prompt to LLMs, a curriculum learning strategy is adopted to gradually ramp up training complexity. Initially, we warm up the LLM using text-only prompts, which better suit its inherent language modeling ability. Subsequently, we progressively transition to the hybrid prompts, training the model to seamlessly incorporate the behavioral knowledge from the traditional sequential recommender into the LLM. Empirical results validate the effectiveness of our proposed framework. Codes are available at https://github.com/ljy0ustc/LLaRA.},
+booktitle = {Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+pages = {1785–1795},
+numpages = {11},
+keywords = {curriculum learning, hybrid prompting, large language models, sequential recommendation},
+location = {Washington DC, USA},
+series = {SIGIR '24}
+}
+
+@article{bartlett2002rademacher,
+  title={Rademacher and gaussian complexities: Risk bounds and structural results},
+  author={Bartlett, Peter L and Mendelson, Shahar},
+  journal={Journal of machine learning research},
+  volume={3},
+  number={Nov},
+  pages={463--482},
+  year={2002}
+}
+
+@misc{tishby2000informationbottleneckmethod,
+      title={The information bottleneck method},
+      author={Naftali Tishby and Fernando C. Pereira and William Bialek},
+      year={2000},
+      eprint={physics/0004057},
+      archivePrefix={arXiv},
+      primaryClass={physics.data-an},
+      url={https://arxiv.org/abs/physics/0004057},
+}
+
+@inproceedings{sun2019bert4recsequentialrecommendationbidirectional,
+author = {Sun, Fei and Liu, Jun and Wu, Jian and Pei, Changhua and Lin, Xiao and Ou, Wenwu and Jiang, Peng},
+title = {BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer},
+year = {2019},
+isbn = {9781450369763},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3357384.3357895},
+doi = {10.1145/3357384.3357895},
+abstract = {Modeling users' dynamic preferences from their historical behaviors is challenging and crucial for recommendation systems. Previous methods employ sequential neural networks to encode users' historical interactions from left to right into hidden representations for making recommendations. Despite their effectiveness, we argue that such left-to-right unidirectional models are sub-optimal due to the limitations including: begin enumerate* [label=seriesitshapealph*upshape)] item unidirectional architectures restrict the power of hidden representation in users' behavior sequences; item they often assume a rigidly ordered sequence which is not always practical. end enumerate* To address these limitations, we proposed a sequential recommendation model called BERT4Rec, which employs the deep bidirectional self-attention to model user behavior sequences. To avoid the information leakage and efficiently train the bidirectional model, we adopt the Cloze objective to sequential recommendation, predicting the random masked items in the sequence by jointly conditioning on their left and right context. In this way, we learn a bidirectional representation model to make recommendations by allowing each item in user historical behaviors to fuse information from both left and right sides. Extensive experiments on four benchmark datasets show that our model outperforms various state-of-the-art sequential models consistently.},
+booktitle = {Proceedings of the 28th ACM International Conference on Information and Knowledge Management},
+pages = {1441–1450},
+numpages = {10},
+keywords = {sequential recommendation, cloze, bidirectional sequential model},
+location = {Beijing, China},
+series = {CIKM '19}
+}
+
+@inproceedings{wiedemer2023compositional,
+ author = {Wiedemer, Thadd\"{a}us and Mayilvahanan, Prasanna and Bethge, Matthias and Brendel, Wieland},
+ booktitle = {Advances in Neural Information Processing Systems},
+ editor = {A. Oh and T. Naumann and A. Globerson and K. Saenko and M. Hardt and S. Levine},
+ pages = {6941--6960},
+ publisher = {Curran Associates, Inc.},
+ title = {Compositional Generalization from First Principles},
+ url = {https://proceedings.neurips.cc/paper_files/paper/2023/file/15f6a10899f557ce53fe39939af6f930-Paper-Conference.pdf},
+ volume = {36},
+ year = {2023}
+}
+
+@inproceedings{wang2024rdrec,
+    title = "{RDR}ec: Rationale Distillation for {LLM}-based Recommendation",
+    author = "Wang, Xinfeng  and
+      Cui, Jin  and
+      Suzuki, Yoshimi  and
+      Fukumoto, Fumiyo",
+    editor = "Ku, Lun-Wei  and
+      Martins, Andre  and
+      Srikumar, Vivek",
+    booktitle = "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)",
+    month = aug,
+    year = "2024",
+    address = "Bangkok, Thailand",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2024.acl-short.6/",
+    doi = "10.18653/v1/2024.acl-short.6",
+    pages = "65--74",
+    abstract = "Large language model (LLM)-based recommender models that bridge users and items through textual prompts for effective semantic reasoning have gained considerable attention. However, few methods consider the underlying rationales behind interactions, such as user preferences and item attributes, limiting the reasoning ability of LLMs for recommendations. This paper proposes a rationale distillation recommender (RDRec), a compact model designed to learn rationales generated by a larger language model (LM). By leveraging rationales from reviews related to users and items, RDRec remarkably specifies their profiles for recommendations. Experiments show that RDRec achieves state-of-the-art (SOTA) performance in both top-N and sequential recommendations. Our code is available online."
+}
+
+@inproceedings{cao2024aligninglargelanguagemodels,
+    title = "Aligning Large Language Models with Recommendation Knowledge",
+    author = "Cao, Yuwei  and
+      Mehta, Nikhil  and
+      Yi, Xinyang  and
+      Hulikal Keshavan, Raghunandan  and
+      Heldt, Lukasz  and
+      Hong, Lichan  and
+      Chi, Ed  and
+      Sathiamoorthy, Maheswaran",
+    editor = "Duh, Kevin  and
+      Gomez, Helena  and
+      Bethard, Steven",
+    booktitle = "Findings of the Association for Computational Linguistics: NAACL 2024",
+    month = jun,
+    year = "2024",
+    address = "Mexico City, Mexico",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2024.findings-naacl.67/",
+    doi = "10.18653/v1/2024.findings-naacl.67",
+    pages = "1051--1066",
+    abstract = "Large language models (LLMs) have recently been used as backbones for recommender systems. However, their performance often lags behind conventional methods in standard tasks like retrieval. We attribute this to a mismatch between LLMs' knowledge and the knowledge crucial for effective recommendations. While LLMs excel at natural language reasoning, they cannot model complex user-item interactions inherent in recommendation tasks. We propose bridging the knowledge gap and equipping LLMs with recommendation-specific knowledge to address this. Operations such as Masked Item Modeling (MIM) and Bayesian Personalized Ranking (BPR) have found success in conventional recommender systems. Inspired by this, we simulate these operations through natural language to generate auxiliary-task data samples that encode item correlations and user preferences. Fine-tuning LLMs on such auxiliary-task data samples and incorporating more informative recommendation-task data samples facilitates the injection of recommendation-specific knowledge into LLMs. Extensive experiments across retrieval, ranking, and rating prediction tasks on LLMs such as FLAN-T5-Base and FLAN-T5-XL show the effectiveness of our technique in domains such as Amazon Toys {\&} Games, Beauty, and Sports {\&} Outdoors. Notably, our method outperforms conventional and LLM-based baselines, including the current SOTA, by significant margins in retrieval, showcasing its potential for enhancing recommendation quality."
+}
+
+@inproceedings{geng2022recommendation,
+  title={Recommendation as Language Processing (RLP): A Unified Pretrain, Personalized Prompt \& Predict Paradigm (P5)},
+  author={Geng, Shijie and Liu, Shuchang and Fu, Zuohui and Ge, Yingqiang and Zhang, Yongfeng},
+  booktitle={Proceedings of the Sixteenth ACM Conference on Recommender Systems},
+  year={2022}
+}
+
+
+@inproceedings{10.1145/3534678.3539381,
+author = {Hou, Yupeng and Mu, Shanlei and Zhao, Wayne Xin and Li, Yaliang and Ding, Bolin and Wen, Ji-Rong},
+title = {Towards Universal Sequence Representation Learning for Recommender Systems},
+year = {2022},
+isbn = {9781450393850},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3534678.3539381},
+doi = {10.1145/3534678.3539381},
+abstract = {In order to develop effective sequential recommenders, a series of sequence representation learning (SRL) methods are proposed to model historical user behaviors. Most existing SRL methods rely on explicit item IDs for developing the sequence models to better capture user preference. Though effective to some extent, these methods are difficult to be transferred to new recommendation scenarios, due to the limitation by explicitly modeling item IDs. To tackle this issue, we present a novel universal sequence representation learning approach, named UniSRec. The proposed approach utilizes the associated description text of items to learn transferable representations across different recommendation scenarios. For learning universal item representations, we design a lightweight item encoding architecture based on parametric whitening and mixture-of-experts enhanced adaptor. For learning universal sequence representations, we introduce two contrastive pre-training tasks by sampling multi-domain negatives. With the pre-trained universal sequence representation model, our approach can be effectively transferred to new recommendation domains or platforms in a parameter-efficient way, under either inductive or transductive settings. Extensive experiments conducted on real-world datasets demonstrate the effectiveness of the proposed approach. Especially, our approach also leads to a performance improvement in a cross-platform setting, showing the strong transferability of the proposed universal SRL method. The code and pre-trained model are available at: https://github.com/RUCAIBox/UniSRec.},
+booktitle = {Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+pages = {585–593},
+numpages = {9},
+keywords = {sequential recommendation, universal representation learning},
+location = {Washington DC, USA},
+series = {KDD '22}
+}
+
+@inproceedings{Wang_2020, series={SIGIR '20},
+   title={Disentangled Graph Collaborative Filtering},
+   url={http://dx.doi.org/10.1145/3397271.3401137},
+   DOI={10.1145/3397271.3401137},
+   booktitle={Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval},
+   publisher={ACM},
+   author={Wang, Xiang and Jin, Hongye and Zhang, An and He, Xiangnan and Xu, Tong and Chua, Tat-Seng},
+   year={2020},
+   month=July, pages={1001–1010},
+   collection={SIGIR '20} }
+
+@inproceedings{10.1145/3726302.3729989,
+author = {Liu, Enze and Zheng, Bowen and Ling, Cheng and Hu, Lantao and Li, Han and Zhao, Wayne Xin},
+title = {Generative Recommender with End-to-End Learnable Item Tokenization},
+year = {2025},
+isbn = {9798400715921},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3726302.3729989},
+doi = {10.1145/3726302.3729989},
+abstract = {Generative recommender systems have gained increasing attention as an innovative approach that directly generates item identifiers for recommendation tasks. Despite their potential, a major challenge is the effective construction of item identifiers that align well with recommender systems. Current approaches often treat item tokenization and generative recommendation training as separate processes, which can lead to suboptimal performance. To overcome this issue, we introduce ETEGRec, a novel End-To-End Generative Recommender that unifies item tokenization and generative recommendation into a cohesive framework. Built on a dual encoder-decoder architecture, ETEGRec consists of an item tokenizer and a generative recommender. To enable synergistic interaction between these components, we propose a recommendation-oriented alignment strategy, which includes two key optimization objectives: sequence-item alignment and preference-semantic alignment. These objectives tightly couple the learning processes of the item tokenizer and the generative recommender, fostering mutual enhancement. Additionally, we develop an alternating optimization technique to ensure stable and efficient end-to-end training of the entire framework. Extensive experiments demonstrate the superior performance of our approach compared to traditional sequential recommendation models and existing generative recommendation baselines. Our code is available at https://github.com/RUCAIBox/ETEGRec.},
+booktitle = {Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+pages = {729–739},
+numpages = {11},
+keywords = {generative recommendation, item tokenization},
+location = {Padua, Italy},
+series = {SIGIR '25}
+}
+
+@inproceedings{jiang-etal-2022-mutual,
+    title = "Mutual Exclusivity Training and Primitive Augmentation to Induce Compositionality",
+    author = "Jiang, Yichen  and
+      Zhou, Xiang  and
+      Bansal, Mohit",
+    editor = "Goldberg, Yoav  and
+      Kozareva, Zornitsa  and
+      Zhang, Yue",
+    booktitle = "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing",
+    month = dec,
+    year = "2022",
+    address = "Abu Dhabi, United Arab Emirates",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2022.emnlp-main.808/",
+    doi = "10.18653/v1/2022.emnlp-main.808",
+    pages = "11778--11793",
+    abstract = "Recent datasets expose the lack of the systematic generalization ability in standard sequence-to-sequence models. In this work, we analyze this behavior of seq2seq models and identify two contributing factors: a lack of mutual exclusivity bias (one target sequence can only be mapped to one source sequence), and the tendency to memorize whole examples rather than separating structures from contents. We propose two techniques to address these two issues respectively: Mutual Exclusivity Training that prevents the model from producing seen generations when facing novel examples via an unlikelihood-based loss, and prim2primX data augmentation that automatically diversifies the arguments of every syntactic function to prevent memorizing and provide a compositional inductive bias without exposing test-set data. Combining these two techniques, we show substantial empirical improvements using standard sequence-to-sequence models (LSTMs and Transformers) on two widely-used compositionality datasets: SCAN and COGS. Finally, we provide analysis characterizing the improvements as well as the remaining challenges, and provide detailed ablations of our method."
+}
+
+@inproceedings{zhou-etal-2023-data,
+    title = "Data Factors for Better Compositional Generalization",
+    author = "Zhou, Xiang  and
+      Jiang, Yichen  and
+      Bansal, Mohit",
+    editor = "Bouamor, Houda  and
+      Pino, Juan  and
+      Bali, Kalika",
+    booktitle = "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+    month = dec,
+    year = "2023",
+    address = "Singapore",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2023.emnlp-main.898/",
+    doi = "10.18653/v1/2023.emnlp-main.898",
+    pages = "14549--14566",
+    abstract = "Recent diagnostic datasets on compositional generalization, such as SCAN (Lake and Baroni, 2018) and COGS (Kim and Linzen, 2020), expose severe problems in models trained from scratch on these datasets. However, in contrast to this poor performance, state-of-the-art models trained on larger and more general datasets show better generalization ability. In this work, to reconcile this inconsistency, we conduct an empirical analysis by training Transformer models on a variety of training sets with different data factors, including dataset scale, pattern complexity, example difficulty, etc. First, we show that increased dataset complexity can lead to better generalization behavior on multiple different generalization challenges. To further understand this improvement, we show two axes of the benefit from more complex datasets: they provide more diverse examples so compositional understanding becomes more effective, and they also prevent ungeneralizable memorization of the examples due to reduced example repetition frequency. Finally, we explore how training examples of different difficulty levels influence generalization differently. On synthetic datasets, simple examples invoke stronger compositionality than hard examples do. On larger-scale real language datasets, while hard examples become more important potentially to ensure decent data coverage, a balanced mixture of simple and hard examples manages to induce the strongest generalizability."
+}
+
+@inproceedings{li-etal-2023-learning,
+    title = "Learning to Substitute Spans towards Improving Compositional Generalization",
+    author = "Li, Zhaoyi  and
+      Wei, Ying  and
+      Lian, Defu",
+    editor = "Rogers, Anna  and
+      Boyd-Graber, Jordan  and
+      Okazaki, Naoaki",
+    booktitle = "Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2023",
+    address = "Toronto, Canada",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2023.acl-long.157/",
+    doi = "10.18653/v1/2023.acl-long.157",
+    pages = "2791--2811",
+    abstract = "Despite the rising prevalence of neural sequence models, recent empirical evidences suggest their deficiency in compositional generalization. One of the current de-facto solutions to this problem is compositional data augmentation, aiming to incur additional compositional inductive bias. Nonetheless, the improvement offered by existing handcrafted augmentation strategies is limited when successful systematic generalization of neural sequence models requires multi-grained compositional bias (i.e., not limited to either lexical or structural biases only) or differentiation of training sequences in an imbalanced difficulty distribution. To address the two challenges, we first propose a novel compositional augmentation strategy dubbed Span Substitution (SpanSub) that enables multi-grained composition of substantial substructures in the whole training set. Over and above that, we introduce the Learning to Substitute Span (L2S2) framework which empowers the learning of span substitution probabilities in SpanSub in an end-to-end manner by maximizing the loss of neural sequence models, so as to outweigh those challenging compositions with elusive concepts and novel surroundings. Our empirical results on three standard compositional generalization benchmarks, including SCAN, COGS and GeoQuery (with an improvement of at most 66.5{\%}, 10.3{\%}, 1.2{\%}, respectively), demonstrate the superiority of SpanSub, L2S2 and their combination."
+}
+
+@inproceedings{patel2022revisitingcompositionalgeneralizationabilities,
+    title = "Revisiting the Compositional Generalization Abilities of Neural Sequence Models",
+    author = "Patel, Arkil  and
+      Bhattamishra, Satwik  and
+      Blunsom, Phil  and
+      Goyal, Navin",
+    editor = "Muresan, Smaranda  and
+      Nakov, Preslav  and
+      Villavicencio, Aline",
+    booktitle = "Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)",
+    month = may,
+    year = "2022",
+    address = "Dublin, Ireland",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2022.acl-short.46/",
+    doi = "10.18653/v1/2022.acl-short.46",
+    pages = "424--434",
+    abstract = "Compositional generalization is a fundamental trait in humans, allowing us to effortlessly combine known phrases to form novel sentences. Recent works have claimed that standard seq-to-seq models severely lack the ability to compositionally generalize. In this paper, we focus on one-shot primitive generalization as introduced by the popular SCAN benchmark. We demonstrate that modifying the training distribution in simple and intuitive ways enables standard seq-to-seq models to achieve near-perfect generalization performance, thereby showing that their compositional generalization abilities were previously underestimated. We perform detailed empirical analysis of this phenomenon. Our results indicate that the generalization performance of models is highly sensitive to the characteristics of the training data which should be carefully considered while designing such benchmarks in future."
+}
+
+@inproceedings{li2023exploring,
+  title={Exploring the effect of primitives for compositional generalization in vision-and-language},
+  author={Li, Chuanhao and Li, Zhen and Jing, Chenchen and Jia, Yunde and Wu, Yuwei},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages={19092--19101},
+  year={2023}
+}
+
+@ARTICLE{11146492,
+  author={Du, Zhou and Yuan, Zhaoquan and Wu, Xiao and Xu, Changsheng},
+  journal={IEEE Transactions on Multimedia},
+  title={Disentanglement-Based Equivariant Learning for Compositional VQA},
+  year={2025},
+  volume={27},
+  number={},
+  pages={8160-8173},
+  keywords={Training;Cognition;Visualization;Adaptation models;Linguistics;Image color analysis;Question answering (information retrieval);Correlation;Solid modeling;Shape;Compositional generalization;visual question answering;equivariant transformation},
+  doi={10.1109/TMM.2025.3604897}}
+
+@inproceedings{li2025multisourcedcompositionalgeneralizationvisual,
+author = {Li, Chuanhao and Ye, Wenbo and Li, Zhen and Wu, Yuwei and Jia, Yunde},
+title = {Multi-sourced compositional generalization in visual question answering},
+year = {2025},
+isbn = {978-1-956792-06-5},
+url = {https://doi.org/10.24963/ijcai.2025/150},
+doi = {10.24963/ijcai.2025/150},
+abstract = {Compositional generalization is the ability of generalizing novel compositions from seen primitives, and has received much attention in vision-and-language (V\&L) recently. Due to the multimodal nature of V\&L tasks, the primitives composing compositions source from different modalities, resulting in multi-sourced novel compositions. However, the generalization ability over multisourced novel compositions, i.e., multi-sourced compositional generalization (MSCG) remains unexplored. In this paper, we explore MSCG in the context of visual question answering (VQA), and propose a retrieval-augmented training framework to enhance the MSCG ability of VQA models by learning unified representations for primitives from different modalities. Specifically, semantically equivalent primitives are retrieved for each primitive in the training samples, and the retrieved features are aggregated with the original primitive to refine the model. This process helps the model learn consistent representations for the same semantic primitives across different modalities. To evaluate the MSCG ability of VQA models, we construct a new GQA-MSCG dataset based on the GQA dataset, in which samples include three types of novel compositions composed of primitives from different modalities. The GQA-MSCG dataset is available at https://github.com/NeverMoreLCH/MSCG.},
+booktitle = {Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence},
+articleno = {150},
+numpages = {9},
+location = {Montreal, Canada},
+series = {IJCAI '25}
+}
+
+@inproceedings{10.1145/3624918.3625339,
+author = {Hua, Wenyue and Xu, Shuyuan and Ge, Yingqiang and Zhang, Yongfeng},
+title = {How to Index Item IDs for Recommendation Foundation Models},
+year = {2023},
+isbn = {9798400704086},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3624918.3625339},
+doi = {10.1145/3624918.3625339},
+abstract = {Recommendation foundation model utilizes large language models (LLM) for recommendation by converting recommendation tasks into natural language tasks. It enables generative recommendation which directly generates the item(s) to recommend rather than calculating a ranking score for each and every candidate item as in traditional recommendation models, simplifying the recommendation pipeline from multi-stage filtering to single-stage filtering. To avoid generating excessively long text and hallucinated recommendations when deciding which item(s) to recommend, creating LLM-compatible item IDs to uniquely identify each item is essential for recommendation foundation models. In this study, we systematically examine the item ID creation and indexing problem for recommendation foundation models, using P5 as an example of the backbone LLM. To emphasize the importance of item indexing, we first discuss the issues of several trivial item indexing methods, such as random indexing, title indexing, and independent indexing. We then propose four simple yet effective solutions, including sequential indexing, collaborative indexing, semantic (content-based) indexing, and hybrid indexing. Our study highlights the significant influence of item indexing methods on the performance of LLM-based recommendation, and our results on real-world datasets validate the effectiveness of our proposed solutions. The research also demonstrates how recent advances on language modeling and traditional IR principles such as indexing can help each other for better learning and inference. Source code and data are available at https://github.com/Wenyueh/LLM-RecSys-ID.},
+booktitle = {Proceedings of the Annual International ACM SIGIR Conference on Research and Development in Information Retrieval in the Asia Pacific Region},
+pages = {195–204},
+numpages = {10},
+keywords = {Item ID and Indexing, Large Language Model, Recommendation},
+location = {Beijing, China},
+series = {SIGIR-AP '23}
+}
+
+@inproceedings{tang2018personalized,
+  title={Personalized top-n sequential recommendation via convolutional sequence embedding},
+  author={Tang, Jiaxi and Wang, Ke},
+  booktitle={Proceedings of the eleventh ACM international conference on web search and data mining},
+  pages={565--573},
+  year={2018}
+}
+
+@inproceedings{hidasi2015session,
+  author       = {Bal{\'{a}}zs Hidasi and
+                  Alexandros Karatzoglou and
+                  Linas Baltrunas and
+                  Domonkos Tikk},
+  editor       = {Yoshua Bengio and
+                  Yann LeCun},
+  title        = {Session-based Recommendations with Recurrent Neural Networks},
+  booktitle    = {4th International Conference on Learning Representations, {ICLR} 2016,
+                  San Juan, Puerto Rico, May 2-4, 2016, Conference Track Proceedings},
+  year         = {2016},
+  url          = {http://arxiv.org/abs/1511.06939},
+  timestamp    = {Thu, 25 Jul 2019 14:25:38 +0200},
+  biburl       = {https://dblp.org/rec/journals/corr/HidasiKBT15.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+
+@inproceedings{ma2019hierarchical,
+  title={Hierarchical gating networks for sequential recommendation},
+  author={Ma, Chen and Kang, Peng and Liu, Xue},
+  booktitle={Proceedings of the 25th ACM SIGKDD international conference on knowledge discovery \& data mining},
+  pages={825--833},
+  year={2019}
+}
+
+@inproceedings{zhao2021recbole,
+  title={Recbole: Towards a unified, comprehensive and efficient framework for recommendation algorithms},
+  author={Zhao, Wayne Xin and Mu, Shanlei and Hou, Yupeng and Lin, Zihan and Chen, Yushuo and Pan, Xingyu and Li, Kaiyuan and Lu, Yujie and Wang, Hui and Tian, Changxin and others},
+  booktitle={proceedings of the 30th acm international conference on information \& knowledge management},
+  pages={4653--4664},
+  year={2021}
+}
+
+@inproceedings{zhao2022recbole,
+  title={Recbole 2.0: Towards a more up-to-date recommendation library},
+  author={Zhao, Wayne Xin and Hou, Yupeng and Pan, Xingyu and Yang, Chen and Zhang, Zeyu and Lin, Zihan and Zhang, Jingsen and Bian, Shuqing and Tang, Jiakai and Sun, Wenqi and others},
+  booktitle={Proceedings of the 31st ACM international conference on information \& knowledge management},
+  pages={4722--4726},
+  year={2022}
+}
+
+@inproceedings{10.1145/3711896.3736979,
+author = {Hou, Yupeng and Li, Jiacheng and Shin, Ashley and Jeon, Jinsung and Santhanam, Abhishek and Shao, Wei and Hassani, Kaveh and Yao, Ning and McAuley, Julian},
+title = {Generating Long Semantic IDs in Parallel for Recommendation},
+year = {2025},
+isbn = {9798400714542},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3711896.3736979},
+doi = {10.1145/3711896.3736979},
+abstract = {Semantic ID-based recommendation models tokenize each item into a small number of discrete tokens that preserve specific semantics, leading to better performance, scalability, and memory efficiency. While recent models adopt a generative approach, they often suffer from inefficient inference due to the reliance on resource-intensive beam search and multiple forward passes through the neural sequence model. As a result, the length of semantic IDs is typically restricted (e.g., to just 4 tokens), limiting their expressiveness. To address these challenges, we propose RPG, a lightweight framework for semantic ID-based recommendation. The key idea is to produce unordered, long semantic IDs, allowing the model to predict all tokens in parallel. We train the model to predict each token independently using a multi-token prediction loss, directly integrating semantics into the learning objective. During inference, we construct a graph connecting similar semantic IDs and guide decoding to avoid generating invalid IDs. Experiments show that scaling up semantic ID length to 64 enables RPG to outperform generative baselines by an average of 12.6\% on the NDCG@10, while also improving inference efficiency. Code is available at: https://github.com/facebookresearch/RPG_KDD2025.},
+booktitle = {Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2},
+pages = {956–966},
+numpages = {11},
+keywords = {semantic id, sequential recommendation},
+location = {Toronto ON, Canada},
+series = {KDD '25}
+}
+
+@inproceedings{10.1145/3774904.3792802,
+author = {He, Ruining and Heldt, Lukasz and Hong, Lichan and Keshavan, Raghunandan and Mao, Shifan and Mehta, Nikhil and Su, Zhengyang and Tsai, Alicia and Wang, Yueqi and Wang, Shao-Chuan and Yi, Xinyang and Baugher, Lexi and Cakici, Baykal and Chi, Ed and Goodrow, Cristos and Han, Ningren and Ma, He and Rosales, Romer and Soest, Abby Van and Tandon, Devansh and Wu, Su-Lin and Yang, Weilong and Zheng, Yilin},
+title = {PLUM: Adapting Pre-trained Language Models for Industrial-scale Generative Recommendations},
+year = {2026},
+isbn = {9798400723070},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3774904.3792802},
+doi = {10.1145/3774904.3792802},
+abstract = {Large Language Models (LLMs) pose a new paradigm of modeling and computation for information tasks. Recommendation systems are a critical application domain poised to benefit significantly from the sequence modeling capabilities and world knowledge inherent in these large models. In this paper, we introduce PLUM, a framework designed to adapt pre-trained LLMs for industry-scale recommendation tasks. PLUM consists of item tokenization using Semantic IDs, continued pre-training (CPT) on domain-specific data, and task-specific fine-tuning for recommendation objectives. For fine-tuning, we focus particularly on generative retrieval, where the model is directly trained to generate Semantic IDs of recommended items based on user context. We conduct comprehensive experiments on large-scale internal video recommendation datasets. Our results demonstrate that PLUM achieves substantial improvements for retrieval compared to a heavily-optimized production model built with large embedding tables. We also present a scaling study for the model's retrieval performance, our learnings about CPT, a few enhancements to Semantic IDs, along with an overview of the training and inference methods that enable launching this framework to billions of users in YouTube.},
+booktitle = {Proceedings of the ACM Web Conference 2026},
+pages = {8093–8104},
+numpages = {12},
+keywords = {recommender systems, generative retrieval, large language models},
+location = {United Arab Emirates},
+series = {WWW '26}
+}
+
+@article{zeghidour2021soundstream,
+  title={Soundstream: An end-to-end neural audio codec},
+  author={Zeghidour, Neil and Luebs, Alejandro and Omran, Ahmed and Skoglund, Jan and Tagliasacchi, Marco},
+  journal={IEEE/ACM Transactions on Audio, Speech, and Language Processing},
+  volume={30},
+  pages={495--507},
+  year={2021},
+  publisher={IEEE}
+}
+
+@inproceedings{rendle2012bprbayesianpersonalizedranking,
+author = {Rendle, Steffen and Freudenthaler, Christoph and Gantner, Zeno and Schmidt-Thieme, Lars},
+title = {BPR: Bayesian personalized ranking from implicit feedback},
+year = {2009},
+isbn = {9780974903958},
+publisher = {AUAI Press},
+address = {Arlington, Virginia, USA},
+abstract = {Item recommendation is the task of predicting a personalized ranking on a set of items (e.g. websites, movies, products). In this paper, we investigate the most common scenario with implicit feedback (e.g. clicks, purchases). There are many methods for item recommendation from implicit feedback like matrix factorization (MF) or adaptive k-nearest-neighbor (kNN). Even though these methods are designed for the item prediction task of personalized ranking, none of them is directly optimized for ranking. In this paper we present a generic optimization criterion BPR-Opt for personalized ranking that is the maximum posterior estimator derived from a Bayesian analysis of the problem. We also provide a generic learning algorithm for optimizing models with respect to BPR-Opt. The learning method is based on stochastic gradient descent with bootstrap sampling. We show how to apply our method to two state-of-the-art recommender models: matrix factorization and adaptive kNN. Our experiments indicate that for the task of personalized ranking our optimization method outperforms the standard learning techniques for MF and kNN. The results show the importance of optimizing models for the right criterion.},
+booktitle = {Proceedings of the Twenty-Fifth Conference on Uncertainty in Artificial Intelligence},
+pages = {452–461},
+numpages = {10},
+location = {Montreal, Quebec, Canada},
+series = {UAI '09}
+}
+
+@article{li2024semanticconvergenceharmonizingrecommender, title={Semantic Convergence: Harmonizing Recommender Systems via Two-Stage Alignment and Behavioral Semantic Tokenization}, volume={39}, url={https://ojs.aaai.org/index.php/AAAI/article/view/33311}, DOI={10.1609/aaai.v39i11.33311}, abstractNote={Large language models (LLMs), endowed with exceptional reasoning capabilities, are adept at discerning profound user interests from historical behaviors, thereby presenting a promising avenue for the advancement of recommendation systems. However, a notable discrepancy persists between the sparse collaborative semantics typically found in recommendation systems and the dense token representations within LLMs. In our study, we propose a novel framework that harmoniously merges traditional recommendation models with the prowess of LLMs. We initiate this integration by transforming ItemIDs into sequences that align semantically with the LLMs’ space, through the proposed Alignment Tokenization module. Additionally, we design a series of specialized supervised learning tasks aimed at aligning collaborative signals with the subtleties of natural language semantics. To ensure practical applicability, we optimize online inference by pre-caching the top-K results for each user, reducing latency and improving efficiency. Extensive experimental evidence indicates that our model markedly improves recall metrics and displays remarkable scalability of recommendation systems.}, number={11}, journal={Proceedings of the AAAI Conference on Artificial Intelligence}, author={Li, Guanghan and Zhang, Xun and Zhang, Yufei and Yin, Yifan and Yin, Guojun and Lin, Wei}, year={2025}, month={Apr.}, pages={12040–12048} }
+
+@article{10.1145/3773771,
+author = {Xiao, Longtao and Wang, Haozhao and Wang, Cheng and Ji, Linfei and Wang, Yifan and Zhu, Jieming and Dong, Zhenhua and Zhang, Rui and Li, Ruixuan},
+title = {UNGER: Generative Recommendation with A Unified Code via Semantic and Collaborative Integration},
+year = {2025},
+issue_date = {February 2026},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {44},
+number = {2},
+issn = {1046-8188},
+url = {https://doi.org/10.1145/3773771},
+doi = {10.1145/3773771},
+abstract = {With the rise of generative paradigms, generative recommendation has garnered increasing attention. The core component is the item code, generally derived by quantizing collaborative or semantic representations to serve as candidate items identifiers in the context. However, existing methods typically construct separate codes for each modality, leading to higher computational and storage costs and hindering the integration of their complementary strengths. Considering this limitation, we seek to integrate two different modalities into a unified code, fully unleashing the potential of complementary nature among modalities. Nevertheless, the integration remains challenging: the integrated embedding obtained by the common concatenation method would lead to underutilization of collaborative knowledge, thereby resulting in limited effectiveness.To address this, we propose a novel method, named UNGER, which integrates semantic and collaborative knowledge into a UNified code for Generative Recommendation. Specifically, we propose to adaptively learn an integrated embedding through the joint optimization of cross-modality knowledge alignment and next-item prediction tasks. Subsequently, to mitigate the information loss caused by the quantization process, we introduce an intra-modality knowledge distillation task, using the integrated embeddings as supervised signals to compensate. Extensive experiments on three widely used benchmarks demonstrate the superiority of our approach compared to existing methods.},
+journal = {ACM Trans. Inf. Syst.},
+month = dec,
+articleno = {31},
+numpages = {31},
+keywords = {Generative Recommendation, Autoregressive Generation, Semantic Tokenization, Collaborative-Semantic Integration}
+}
+
+@inproceedings{li-liang-2021-prefix,
+    title = "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+    author = "Li, Xiang Lisa  and
+      Liang, Percy",
+    editor = "Zong, Chengqing  and
+      Xia, Fei  and
+      Li, Wenjie  and
+      Navigli, Roberto",
+    booktitle = "Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)",
+    month = aug,
+    year = "2021",
+    address = "Online",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2021.acl-long.353/",
+    doi = "10.18653/v1/2021.acl-long.353",
+    pages = "4582--4597",
+    abstract = "Fine-tuning is the de facto way of leveraging large pretrained language models for downstream tasks. However, fine-tuning modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen and instead optimizes a sequence of continuous task-specific vectors, which we call the prefix. Prefix-tuning draws inspiration from prompting for language models, allowing subsequent tokens to attend to this prefix as if it were ``virtual tokens''. We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We show that by learning only 0.1{\%} of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics that are unseen during training."
+}
+
+@inproceedings{10.1145/3746252.3761612,
+author = {Ju, Clark Mingxuan and Collins, Liam and Neves, Leonardo and Kumar, Bhuvesh and Wang, Louis Yufeng and Zhao, Tong and Shah, Neil},
+title = {Generative Recommendation with Semantic IDs: A Practitioner's Handbook},
+year = {2025},
+isbn = {9798400720406},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3746252.3761612},
+doi = {10.1145/3746252.3761612},
+abstract = {Generative recommendation (GR) has gained increasing attention for its promising performance compared to traditional models. A key factor contributing to the success of GR is the semantic ID (SID), which converts continuous semantic representations (e.g., from large language models) into discrete ID sequences. However, varied modeling techniques, hyper-parameters, and experimental setups in existing literature make direct comparisons between GR proposals challenging. Furthermore, the absence of an open-source, unified framework hinders systematic benchmarking and extension, slowing model iteration. To address this challenge, our work introduces and open-sources a framework for Generative Recommendation with semantic ID, namely GRID, specifically designed for modularity to facilitate easy component swapping and accelerate idea iteration. Using GRID, we systematically experiment with and ablate different components of GR models with SIDs on public benchmarks. Our comprehensive experiments with GRID reveal that many overlooked architectural components in GR models with SIDs substantially impact performance. This offers both novel insights and validates the utility of an open-source platform for robust benchmarking and GR research advancement. GRID is open-sourced at https://github.com/snap-research/GRID.},
+booktitle = {Proceedings of the 34th ACM International Conference on Information and Knowledge Management},
+pages = {6420–6425},
+numpages = {6},
+keywords = {generative recommendation, recommender system, semantic id},
+location = {Seoul, Republic of Korea},
+series = {CIKM '25}
+}
+
+@article{deng2025onerec,
+  title={Onerec: Unifying retrieve and rank with generative recommender and iterative preference alignment},
+  author={Deng, Jiaxin and Wang, Shiyao and Cai, Kuo and Ren, Lejian and Hu, Qigen and Ding, Weifeng and Luo, Qiang and Zhou, Guorui},
+  journal={arXiv preprint arXiv:2502.18965},
+  year={2025}
+}
+
+@inproceedings{10.1145/3746252.3761502,
+author = {Luo, Xinchen and Cao, Jiangxia and Sun, Tianyu and Yu, Jinkai and Huang, Rui and Yuan, Wei and Lin, Hezheng and Zheng, Yichen and Wang, Shiyao and Hu, Qigen and Qiu, Changqing and Zhang, Jiaqi and Zhang, Xu and Yan, Zhiheng and Zhang, Jingming and Zhang, Simin and Wen, Mingxing and Liu, Zhaojie and Zhou, Guorui},
+title = {QARM: Quantitative Alignment Multi-Modal Recommendation at Kuaishou},
+year = {2025},
+isbn = {9798400720406},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3746252.3761502},
+doi = {10.1145/3746252.3761502},
+abstract = {In recent years, with the significant evolution of multi-modal large models, many recommender researchers realized the potential of multi-modal information for user interest modeling. In industry, a wide-used modeling architecture is a cascading paradigm: (1) first pre-training a multi-modal model to provide omnipotent representations for downstream services; (2) The downstream recommendation model takes the multi-modal representation as additional input to fit real user-item behaviours. Although such paradigm achieves remarkable improvements, however, there still exist two problems that limit model performance: (1) Representation Unmatching: The pre-trained multi-modal model is always supervised by the classic NLP/CV tasks, while the recommendation models are supervised by real user-item interaction. As a result, the two fundamentally different tasks' goals were relatively separate, and there was a lack of consistent objective on their representations; (2) Representation Unlearning: The generated multi-modal representations are always stored in cache store and serve as extra fixed input of recommendation model, thus could not be updated by recommendation model gradient, further unfriendly for downstream training.Inspired by the two difficulties challenges in downstream tasks usage, we introduce a quantitative multi-modal framework to customize the specialized and trainable multi-modal information for different downstream models. Specifically, we introduce two insightful modifications to enhance above framework: (1) Item Alignment to transform the original multi-modal representations to match the real user-item behaviours distribution. (2) Quantitative Code to transform the aligned multi-modal representations to trainable code ID for downstream tasks. We conduct detailed experiments and ablation analyses to demonstrate our QARM effectiveness. Our method has been deployed on Kuaishou's various services, serving 400 million users daily.},
+booktitle = {Proceedings of the 34th ACM International Conference on Information and Knowledge Management},
+pages = {5915–5922},
+numpages = {8},
+keywords = {item alignment, multi-modal information, quantitative code, short-video recommendation},
+location = {Seoul, Republic of Korea},
+series = {CIKM '25}
+}
+
+@inproceedings{zhan2022learning,
+  title={Learning discrete representations via constrained clustering for effective and efficient dense retrieval},
+  author={Zhan, Jingtao and Mao, Jiaxin and Liu, Yiqun and Guo, Jiafeng and Zhang, Min and Ma, Shaoping},
+  booktitle={Proceedings of the Fifteenth ACM International Conference on Web Search and Data Mining},
+  pages={1328--1336},
+  year={2022}
+}
+
+@inproceedings{asano2020self,
+  title={Self-labelling via simultaneous clustering and representation learning},
+  author={Asano, Yuki M. and Rupprecht, Christian and Vedaldi, Andrea},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2020},
+}
+
+@article{cuturi2013sinkhorn,
+  title={Sinkhorn distances: Lightspeed computation of optimal transport},
+  author={Cuturi, Marco},
+  journal={Advances in neural information processing systems},
+  volume={26},
+  year={2013}
+}
+
+@misc{raffel2023exploringlimitstransferlearning,
+      title={Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer},
+      author={Colin Raffel and Noam Shazeer and Adam Roberts and Katherine Lee and Sharan Narang and Michael Matena and Yanqi Zhou and Wei Li and Peter J. Liu},
+      year={2023},
+      eprint={1910.10683},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/1910.10683},
+}
+
+@inproceedings{lippl2025doescompositionalstructureyield,
+ author = {Lippl, Samuel and Stachenfeld, Kimberly},
+ booktitle = {International Conference on Learning Representations},
+ editor = {Y. Yue and A. Garg and N. Peng and F. Sha and R. Yu},
+ pages = {35243--35282},
+ title = {When does compositional structure yield compositional generalization? A kernel theory.},
+ url = {https://proceedings.iclr.cc/paper_files/paper/2025/file/572a6f16ec44f794fb3e0f8a310acbc6-Paper-Conference.pdf},
+ volume = {2025},
+ year = {2025}
+}
+
+
+@inproceedings{ji2023genreclargelanguagemodel,
+author = {Ji, Jianchao and Li, Zelong and Xu, Shuyuan and Hua, Wenyue and Ge, Yingqiang and Tan, Juntao and Zhang, Yongfeng},
+title = {GenRec: Large Language Model for Generative Recommendation},
+year = {2024},
+isbn = {978-3-031-56062-0},
+publisher = {Springer-Verlag},
+address = {Berlin, Heidelberg},
+url = {https://doi.org/10.1007/978-3-031-56063-7_42},
+doi = {10.1007/978-3-031-56063-7_42},
+abstract = {In recent years, Large Language Models (LLMs) have emerged as powerful tools for diverse natural language processing tasks. However, their potential for recommender systems under the generative recommendation paradigm remains relatively unexplored. This paper presents an innovative approach to recommender systems using Large Language Models (LLMs) purely based on raw text data, i.e., using item name or title as item IDs rather than creating meticulously designed user or item IDs. More specifically, we present a novel LLM for Generative Recommendation (GenRec) method that utilizes the expressive power of LLM to directly generate the target item to recommend, rather than calculating the ranking score for each candidate item one by one as in traditional discriminative recommendation. GenRec uses LLM’s understanding ability to interpret context, learn user preferences, and generate relevant recommendations. Our proposed approach leverages the vast knowledge encoded in Large Language Models to accomplish recommendation tasks. We formulate specialized prompts to enhance the ability of LLM to comprehend recommendation tasks. Subsequently, we use these prompts to LoRA-fine-tune the LLaMA backbone LLM on the user-item interaction data represented by raw text (using raw item name or title as the item’s ID) to capture user preferences and item characteristics. Our research underscores the potential of LLM-based generative recommendation in revolutionizing the domain of recommendation systems and offers a foundational framework for future explorations in this field. We conduct extensive experiments on benchmark datasets, and the experiments show that our GenRec method achieves better results on large datasets. Code and data are are open-source at GitHub ().},
+booktitle = {Advances in Information Retrieval: 46th European Conference on Information Retrieval, ECIR 2024, Glasgow, UK, March 24–28, 2024, Proceedings, Part III},
+pages = {494–502},
+numpages = {9},
+keywords = {Large Language Model, Recommender Systems, Natural Language Processing, Generative Recommendation},
+location = {Glasgow, United Kingdom}
+}
+
+@misc{zheng2025pretraininggenerativerecommendermultiidentifier,
+      title={Pre-training Generative Recommender with Multi-Identifier Item Tokenization},
+      author={Bowen Zheng and Enze Liu and Zhongfu Chen and Zhongrui Ma and Yue Wang and Wayne Xin Zhao and Ji-Rong Wen},
+      year={2025},
+      eprint={2504.04400},
+      archivePrefix={arXiv},
+      primaryClass={cs.IR},
+      url={https://arxiv.org/abs/2504.04400},
+}
+
+@inproceedings{tan2016improvedrecurrentneuralnetworks,
+author = {Tan, Yong Kiam and Xu, Xinxing and Liu, Yong},
+title = {Improved Recurrent Neural Networks for Session-based Recommendations},
+year = {2016},
+isbn = {9781450347952},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/2988450.2988452},
+doi = {10.1145/2988450.2988452},
+abstract = {Recurrent neural networks (RNNs) were recently proposed for the session-based recommendation task. The models showed promising improvements over traditional recommendation approaches. In this work, we further study RNN-based models for session-based recommendations. We propose the application of two techniques to improve model performance, namely, data augmentation, and a method to account for shifts in the input data distribution. We also empirically study the use of generalised distillation, and a novel alternative model that directly predicts item embeddings. Experiments on the RecSys Challenge 2015 dataset demonstrate relative improvements of 12.8\% and 14.8\% over previously reported results on the Recall@20 and Mean Reciprocal Rank@20 metrics respectively.},
+booktitle = {Proceedings of the 1st Workshop on Deep Learning for Recommender Systems},
+pages = {17–22},
+numpages = {6},
+keywords = {Session-based recommendations, Recurrent neural networks, Recommender systems},
+location = {Boston, MA, USA},
+series = {DLRS 2016}
+}

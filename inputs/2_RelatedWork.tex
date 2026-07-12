@@ -1,0 +1,145 @@
+\section{Related Work}
+
+\subsection{Generative Recommendation System}
+Generative recommendation has been
+a widely studied area~\cite{geng2022recommendation,10.1145/3583780.3615017,rajput2023recommendersystemsgenerativeretrieval,10.1145/3624918.3625339,zheng2024adaptinglargelanguagemodels,10.1145/3627673.3679569,10.1145/3726302.3729989,wang2024rdrec,ji2023genreclargelanguagemodel}.
+In recent years,
+research has increasingly
+focused on representing
+items using semantic identifiers (SIDs),
+which are constructed through vector quantization (e.g., RQ-VAE), as
+first proposed by TIGER~\cite{rajput2023recommendersystemsgenerativeretrieval}.
+Following this line of work, LC-Rec~\cite{zheng2024adaptinglargelanguagemodels}
+integrates the ideas of SIDs on LLMs, and
+designs tasks to bridge the gap between
+language and recommendation information.
+LETTER~\cite{10.1145/3627673.3679569} formulates
+better SID representations by considering
+collaborative signals and controlling the
+code embeddings diversity. ETEGRec~\cite{10.1145/3726302.3729989}
+learns SIDs
+in an end-to-end manner,
+allowing the item tokenizer and recommender to
+be jointly optimized through the alignment
+between sequences and items, as well
+as preferences and semantics.
+MTGRec~\cite{zheng2025pretraininggenerativerecommendermultiidentifier}
+learns multiple SID tokenizers via checkpoints
+in different epochs and adopts the curriculum
+pretraining. PLUM~\cite{10.1145/3774904.3792802}
+integrates the multi-modality information
+to construct SIDs and applies continued pretraining
+to align SIDs and the language models.
+
+These approaches have been shown to improve
+the generative recommendation system.
+However, they often rely on
+multiple alignment objectives
+between language, collaborative signals,
+and SID representations, which introduce additional hyperparameters
+and therefore increase optimization complexity.
+Instead, our work directly utilizes the
+natural property of sequence-to-sequence model
+architectures to bridge the gaps
+between pretrained SIDs and collaborative
+knowledge.
+
+
+\subsection{Auxiliary Tasks on Sequential Recommendation}
+Recently, auxiliary tasks have been widely
+adopted in sequential
+recommendation systems to enhance
+model performance and representation learning.
+$S^3$-Rec~\cite{10.1145/3340531.3411954}
+and UniSRec~\cite{10.1145/3534678.3539381}
+leverage auxiliary tasks,
+such as cloze, attributes matching,
+and sequence-sequence contrastive learning, for model
+pretraining.
+Several LLM-based recommenders,
+focus on multi-task learning (MTL)~\cite{geng2022recommendation, 10.1145/3583780.3615017},
+or
+design auxiliary tasks
+to align recommendation knowledge with
+language semantics~\cite{zheng2024adaptinglargelanguagemodels, wang2024rdrec, cao2024aligninglargelanguagemodels, li2024semanticconvergenceharmonizingrecommender}.
+Among them, P5~\cite{geng2022recommendation} expresses items
+as their naive IDs and includes the multiple-choice task (direct recommendation task
+in their terminology) as one of the primary objectives.
+\cite{cao2024aligninglargelanguagemodels} extends P5 by
+introducing additional auxiliary tasks, such as the BPR task,
+and represents items using both naive IDs and titles.
+On the other hand, \cite{li2024semanticconvergenceharmonizingrecommender} focuses on
+SID-based item representations and constructs the negative sampling task to model
+a more robust user interests.
+
+Despite their effectiveness,
+prior studies either rely on language-based item identifiers
+or introduce negative signals only through the training labels
+without explicit comparison between positive and negative items.
+In our work, we identify
+the lack of comparative signals between
+items in recommendation sequences
+and investigate how the multiple-choice task can
+benefit the SID-based generative recommendation system.
+Notably, unlike previous works~\cite{li2024semanticconvergenceharmonizingrecommender}, we
+study a general generative system, TIGER, without relying on
+pretrained language weights.
+We compare our work with several related studies that
+contain the idea of multiple-choice task or negative sampling
+in Table~\ref{tab:related-study-comparison}.
+
+\begin{table}
+\centering
+\caption{
+Comparison of our work with related studies that contain multiple-choice task or negative sampling.
+}
+\label{tab:related-study-comparison}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+Method & SID Based & Explicitly Comparative Signals & LLM Free \\
+\midrule
+P5~\cite{geng2022recommendation} & \redCross & \greenCheck & \redCross \\
+Cao et al.~\cite{cao2024aligninglargelanguagemodels} & \redCross & \greenCheck & \redCross \\
+Li et al.~\cite{li2024semanticconvergenceharmonizingrecommender} & \greenCheck & \redCross & \redCross \\
+\midrule
+Ours & \greenCheck & \greenCheck & \greenCheck \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Compositional Generalization}
+In various domains, such as Natural Language Processing (NLP) and
+Computer Vision (CV),
+compositional generalization is
+increasingly recognized as a fundamental
+research problem~\cite{jiang-etal-2022-mutual,zhou-etal-2023-data,li-etal-2023-learning,patel2022revisitingcompositionalgeneralizationabilities,li2023exploring,11146492,li2025multisourcedcompositionalgeneralizationvisual,wiedemer2023compositional,lippl2025doescompositionalstructureyield}.
+Generally speaking, these studies focus on
+generalizing the learned model
+to out-of-distribution (OOD) scenarios
+from a sufficient number of compositions
+in the training distribution. For example,
+\cite{jiang-etal-2022-mutual} proposes
+mutual exclusive training to augment the number
+of unique primitives to mitigate
+compositional challenges.
+\cite{li2025multisourcedcompositionalgeneralizationvisual} introduces a retrieval-augmented
+framework aimed at improving the multi-sourced compositional generalization in the field of visual question answering.
+\cite{wiedemer2023compositional} formally
+defines the compositional generalization,
+and provides a theorem of when a function
+can be generalized.
+\cite{lippl2025doescompositionalstructureyield}
+studies compositional structure on
+kernel models, and identifies two generalization challenges,
+memorization leak and shortcut bias.
+
+Despite its significant advancements
+in various domains, we observe
+that research into compositional
+generalization remains underdeveloped
+in sequential recommendation systems.
+In our study, we bridge this gap
+by proposing a simple multiple-choice
+auxiliary task can serve as a signal
+to facilitate compositional generalization.
