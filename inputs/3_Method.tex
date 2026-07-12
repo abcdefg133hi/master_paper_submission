@@ -229,10 +229,22 @@ from the combined training samples,
 regardless of the task type.
 
 
+
+
 \subsection{Discussion on the Benefit}
-We discuss the benefit in the view of information theory and compositional generalization.
+\label{sec:discussion}
+
+TO REWRITE, it is now from AI.
+
+To understand how the multiple-choice auxiliary task benefits the model, we discuss its advantages from the perspectives of information theory and compositional generalization.
+
+Initially, standard sequential recommendation models aim to maximize the mutual information between historical representations and the target next item. By introducing the candidate set $C$, our multiple-choice task implicitly imposes an information bottleneck. This formulation forces the model to maximize mutual information with the positive item while minimizing it with negative distractors, aligning with the core philosophy of BPR ranking. As the model converges, these negative items can be viewed as small noise perturbations. To maintain consistent predictions across different negative options, the representation function is forced to be robust, which is crucial in real-world scenarios where user history often contains items that deviate from their current core intent.
+
+Beyond information theory, incorporating candidate items directly into the input space establishes a natural structure that facilitates compositional generalization. Ideally, a recommendation model generalizes well when the training distribution provides sufficient support for diverse item combinations. However, real-world user interaction data is highly sparse—for example, a user browsing guitars rarely interacts with orchestra-related items. Such data sparsity leads to insufficient observations for distant item combinations and may even induce unintended correlations based on shared surface semantics. The multiple-choice task directly mitigates this issue by augmenting the training distribution with explicit candidate options. By requiring the model to identify the correct target among negative distractors, it forces the network to capture underlying compositions driven by distinct behavioral intents, thereby leading to clearer, better-defined representation spaces that successfully generalize to unseen test distributions.
 
 \iffalse
+
+
 
 
 \section{Theoretical Analysis}

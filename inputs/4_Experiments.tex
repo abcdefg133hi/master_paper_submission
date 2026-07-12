@@ -13,7 +13,7 @@ investigations to explore the underlying mechanisms of our proposed method.
 
 \subsubsection{Datasets}
 We consider four real-world datasets across various kinds of sequential recommendation scenarios.
-\begin{itemize}
+\begin{itemize}[leftmargin=*]
 
 \item
 \bi{Amazon Industrial and Scientific} and \bi{Musical Instruments} are from the Amazon'23 review dataset~\cite{hou2024bridging},
@@ -118,7 +118,7 @@ and apply constrained beam search with a beam size of $20$.
 
 We compare our framework with two categories of conventional baseline methods as follows:
 
-\begin{itemize}
+\begin{itemize}[leftmargin=*]
     \item[(1)] Traditional Baselines:
     \begin{itemize}
         \item \ba{Caser}~\cite{tang2018personalized} applies
@@ -461,6 +461,7 @@ and \textit{MovieLens}, we observe
 performance improvements in the medium and
 long-tail subsets, with \textit{Yelp} exhibiting
 a notable growth.
+TODO
 This improvement could stem from the model's successful capture
 of frequently repeated item interactions in \textit{Yelp},
 unlike the other three datasets where users consistently interact with unseen items.
