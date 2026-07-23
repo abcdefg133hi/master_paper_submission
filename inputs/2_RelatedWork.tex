@@ -82,8 +82,9 @@ items in recommendation sequences
 and investigate how the multiple-choice task can
 benefit the SID-based generative recommendation system.
 Notably, unlike previous works~\cite{li2024semanticconvergenceharmonizingrecommender}, we
-study a general generative system, TIGER, without relying on
-pretrained language weights.
+study a general generative system, TIGER,
+whose generative
+retrieval process does not rely on pretrained language weights.
 We compare our work with several related studies that
 contain the idea of multiple-choice task or negative sampling
 in Table~\ref{tab:related-study-comparison}.
@@ -91,7 +92,8 @@ in Table~\ref{tab:related-study-comparison}.
 \begin{table}
 \centering
 \caption{
-Comparison of our work with related studies that contain multiple-choice task or negative sampling.
+Comparison of our work with related studies that contain multiple-choice task or negative sampling,
+where ``LLM free'' indicates whether the model relies on pretrained language weights during generative process.
 }
 \label{tab:related-study-comparison}
 \resizebox{\linewidth}{!}{
