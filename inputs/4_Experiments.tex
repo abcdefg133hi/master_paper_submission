@@ -155,40 +155,10 @@ as described in Section~\ref{sec:exp:data-and-model:model-imple} for a fair comp
 %We provide the performance comparison and discussion using
 %the original TIGER SID collision handling in Appendix~\ref{sec:append:collision-handling}.
 To align with the setup in the original paper~\cite{10.1145/3627673.3679569} of LETTER-TIGER,
-we use LLaMA-2-7B to construct the semantic embeddings, while
+we use LLaMA-2-7B~\cite{touvron2023llama} to construct the semantic embeddings, while
 other details follow the official implementation.
 For ETEGRec, we obtain the SASRec semantic embeddings using RecBole with the embedding dimension increased to $256$ to match the official implementation.
 
-
-\if 0
-For traditional recommendation systems, \ba{Caser}~\cite{tang2018personalized}, \ba{Bert4Rec}
-\cite{sun2019bert4recsequentialrecommendationbidirectional},
-\ba{GRU4Rec}~\cite{hidasi2015session}, \ba{SASRec}~\cite{kang2018selfattentivesequentialrecommendation}
-and \ba{HGN}~\cite{ma2019hierarchical},
-we adopt the open-source recommendation framework
-Recbole~\cite{zhao2021recbole,zhao2022recbole}.
-Different
-from some original papers,
-Recbole uses
-the cross entropy loss by default, providing a generally
-stronger baseline for comparison.
-To
-ensure a deterministic sequence order when multiple
-interactions of the same user share an identical timestamp, we
-replace the original timestamps with virtual timestamps assigned
-sequentially (i.e., 1, 2, 3, \dots).
-For \ba{LETTER-TIGER}~\cite{10.1145/3627673.3679569},
-we follow their paper using LLaMA-7B to construct
-the semantic embeddings and
-extract SASRec embeddings from SASRec
-pytorch implementation\footnote{\url{https://github.com/pmixer/SASRec.pytorch}}.
-Other setups also follow their official implementations.%\textsuperscript{\ref{fn:collision}}
-For \ba{ETEGRec}~\cite{10.1145/3711896.3736979}, we obtain the SASRec semantic embeddings using Recbole, with the embedding dimension increased to $256$ to match the official implementation.
-Afterwards, we train the RQVAE and generative model
-utilizing their official codebase.
-For \ba{TIGER}~\cite{rajput2023recommendersystemsgenerativeretrieval} and \ba{TIGER-SAS}~\cite{rajput2023recommendersystemsgenerativeretrieval}, we follow the experimental setups described in Section~\ref{sec:exp:data-and-model:model-imple}.
-Specifically, we adopt the same SASRec embeddings used in ETEGRec for TIGER-SAS.
-\fi
 
 
 
